@@ -8,5 +8,6 @@
   "btnStyle": "__three",
   "desc": "明るさ:[集光]強 約3600lx/200lm、弱 約1000lx/50lm、微弱 約120lx/7lm [散光]強 約600lx/200lm、弱 約100lx/30lm [ダブル]約4200lx/400lm [ブースト機能]約10000lx/600lm、光源:白色ハイパワーLED×2、赤色高輝度LED×2(共にチップ)、大きさ(mm):約173×50×87、質量(g):約170(電池含)、IPX5",
   "updatedAt": "2026-12-12",
-  "checkedAt": "2026-12-12"
+  "checkedAt": "2026-12-12",
+  "category": "electronics"
 }

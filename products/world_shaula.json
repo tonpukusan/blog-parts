@@ -8,5 +8,7 @@
   "btnStyle": "__three",
   "desc": "各ECサイトから最安値のワーシャを探す！それぞれのボタンは、Amazonは25％以上OFFのもの、楽天は30％割引のもの、Yahoo!は最安値順で表示します。",
   "updatedAt": "2026-12-12",
-  "checkedAt": "2026-12-12"
+  "checkedAt": "2026-12-12",
+  "category": "fishing-rod",
+  "tags": ["フリースタイル"]
 }
