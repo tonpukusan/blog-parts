@@ -6,5 +6,7 @@
   "yUrl": "https://shopping.yahoo.co.jp/search?aq=&oq=&first=1&ss_first=1&ts=1735742932&mcr=2d6f0665b5c190fa4de3e4b8891fbd92&tab_ex=commerce&sretry=0&p=%22ACEBEAM%22+%22H30%22&sc_i=shopping-pc-web-result-suggest-h_srch-srchbtn-sgstfrom-result-item-h_srch-srchbox",
   "rUrl": "https://search.rakuten.co.jp/search/mall/\\\"ACEBEAM\\\" \\\"H30\\\"",
   "btnStyle": "__three",
-  "desc": ""
+  "desc": "",
+  "category": "electronics",
+  "tags": ["ライト"]
 }
