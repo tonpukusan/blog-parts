@@ -1,6 +1,5 @@
 (function() {
 
-  const DEFAULT_HEIGHT = "170px";
   const SELECTOR = ".promo-card";
 
   // カードJSONには生URLを書き、アフィリエイト変換は描画時に行う
@@ -31,9 +30,8 @@
     const jsonUrl = el.dataset.json;
     if (!jsonUrl) return;
 
-    if (!el.style.minHeight) {
-      el.style.minHeight = DEFAULT_HEIGHT;
-    }
+    // CLS対策: 高さ確保は common.css の .promo-card { min-height: 204px } に委ねる
+    // （JS実行前から場所が取れるため、ここでは設定しない）
 
     fetch(jsonUrl)
       .then(r => r.json())
@@ -63,9 +61,8 @@
 
         el.innerHTML = html;
 
-        requestAnimationFrame(() => {
-          el.style.minHeight = el.scrollHeight + "px";
-        });
+        // テーマ側にインライン min-height が付いていても、CSS確保に統一する
+        el.style.minHeight = "";
 
       })
       .catch(err => console.error("promo-card JSON load error:", err));

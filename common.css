@@ -21,6 +21,8 @@ body {
 }
 
 .kattene__imgpart {
+  /* CLS: 画像ロード前から枠の高さを確保する */
+  min-height: 100px;
   text-align: center; }
 
   .kattene__imgpart img {
@@ -436,6 +438,9 @@ body {
   padding: 16px;
   max-width: 600px;
   margin: auto;
+  /* CLS: JS実行前から場所を確保する（旧JS予約170px+padding/border相当） */
+  box-sizing: border-box;
+  min-height: 204px;
 }
 
 .promo-card__link {
@@ -496,4 +501,22 @@ body {
   .promo-card__description {
     font-size: 14px;
   }
+}
+
+/****************************************
+        CLS対策（場所確保）
+*****************************************/
+/* 商品カードは描画前だけ場所を確保する（描画後は :empty が解除される） */
+.kattene-parts:empty {
+  min-height: 280px;
+}
+@media screen and (min-width: 901px) {
+  .kattene-parts:empty {
+    min-height: 190px;
+  }
+}
+
+/* 最新記事カードのプレースホルダ */
+.latest-placeholder:empty {
+  min-height: 120px;
 }
