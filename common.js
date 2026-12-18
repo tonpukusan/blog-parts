@@ -23,26 +23,91 @@ document.addEventListener("DOMContentLoaded", () => {
 // ===============================
 //  Kattene パーツ生成
 // ===============================
+// 画像が無い／無効な場合の薄い空白枠（A2案）。テンプレートを触らずに済むよう
+// common.js から一度だけスタイルを注入する。
+function ensureKatteneStyle() {
+  if (document.getElementById("kattene-noimg-style")) return;
+  const style = document.createElement("style");
+  style.id = "kattene-noimg-style";
+  style.textContent = `
+    .kattene__noimg {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: 100%;
+      min-height: 120px;
+      background: #fafafa;
+      border: 1px solid #eeeeee;
+      border-radius: 6px;
+    }
+    a.kattene__noimg { text-decoration: none; }
+  `;
+  document.head.appendChild(style);
+}
+
+function isUsableHttpUrl(url) {
+  if (typeof url !== "string") return false;
+  const value = url.trim();
+  if (!value) return false;
+  if (/^(nan|null|undefined|imageurl)$/i.test(value)) return false;
+  return /^https?:\/\//i.test(value);
+}
+
+function katteneNoImagePart(linkUrl, safeTitle) {
+  ensureKatteneStyle();
+  if (linkUrl) {
+    return `<a class="kattene__noimg" target="_blank" rel="noopener" href="${escapeHTML(linkUrl)}" aria-label="${safeTitle}"></a>`;
+  }
+  return `<div class="kattene__noimg" aria-hidden="true"></div>`;
+}
+
+// 画像の読み込みに失敗したら、壊れた画像とalt文の代わりに薄い空白枠へ差し替える。
+function katteneImageError(img) {
+  const link = img.closest("a");
+  const holder = document.createElement("div");
+  holder.innerHTML = katteneNoImagePart(
+    link ? link.href : "",
+    escapeHTML(img.alt ? img.alt.replace(/の商品画像$/, "") : "商品")
+  );
+  const placeholder = holder.firstElementChild;
+  if (link) {
+    link.replaceWith(placeholder);
+  } else {
+    img.replaceWith(placeholder);
+  }
+}
+
 function insKattene(title, imgUrl, imgWidth, aUrl, yUrl, rUrl, btnStyle, desc) {
   let buttons = '';
-  if (aUrl) buttons += `<div><a class="kattene__btn __orange" target="_blank" href="${aUrl}">Amazon</a></div>`;
-  if (yUrl) buttons += `<div><a class="kattene__btn __pink" target="_blank" href="${yUrl}">Yahoo!</a></div>`;
-  if (rUrl) buttons += `<div><a class="kattene__btn __red" target="_blank" href="${rUrl}">楽天</a></div>`;
+  if (aUrl) buttons += `<div><a class="kattene__btn __orange" target="_blank" rel="noopener" href="${escapeHTML(aUrl)}">Amazon</a></div>`;
+  if (yUrl) buttons += `<div><a class="kattene__btn __pink" target="_blank" rel="noopener" href="${escapeHTML(yUrl)}">Yahoo!</a></div>`;
+  if (rUrl) buttons += `<div><a class="kattene__btn __red" target="_blank" rel="noopener" href="${escapeHTML(rUrl)}">楽天</a></div>`;
 
   const safeTitle = title ? escapeHTML(title) : "商品";
-  const imgPart = aUrl
-    ? `<a target="_blank" href="${aUrl}"><img src="${imgUrl}" width="${imgWidth}" alt="${safeTitle}の商品画像"></a>`
-    : `<img src="${imgUrl}" width="${imgWidth}" alt="${safeTitle}の商品画像">`;
+  const mainUrl = aUrl || yUrl || rUrl || "";
+  let imgPart;
+  if (isUsableHttpUrl(imgUrl)) {
+    const imgTag = `<img src="${escapeHTML(imgUrl.trim())}" width="${imgWidth}" alt="${safeTitle}の商品画像" loading="lazy" onerror="katteneImageError(this)">`;
+    imgPart = mainUrl
+      ? `<a target="_blank" rel="noopener" href="${escapeHTML(mainUrl)}">${imgTag}</a>`
+      : imgTag;
+  } else {
+    imgPart = katteneNoImagePart(mainUrl, safeTitle);
+  }
+
+  const safeBtnStyle = /^__(one|two|three|four|five)$/.test(btnStyle || "")
+    ? btnStyle
+    : "__three";
 
   return `
     <div class="kattene">
       <div class="kattene__imgpart">${imgPart}</div>
       <div class="kattene__infopart">
         <div class="kattene__title">
-          ${aUrl ? `<a target="_blank" href="${aUrl}">${safeTitle}</a>` : safeTitle}
+          ${mainUrl ? `<a target="_blank" rel="noopener" href="${escapeHTML(mainUrl)}">${safeTitle}</a>` : safeTitle}
         </div>
         <div class="kattene__description">${desc || ""}</div>
-        <div class="kattene__btns ${btnStyle}">${buttons}</div>
+        <div class="kattene__btns ${safeBtnStyle}">${buttons}</div>
       </div>
     </div>`;
 }
@@ -95,32 +160,44 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // -----------------------------
-    // 必須項目チェック
+    // 描画処理
+    // 画像（imgUrl）は無くても描画する。必須なのはタイトルと、
+    // どれか1つのモールURLだけ。
     // -----------------------------
-    if (!data.title || !data.imgUrl || !data.aUrl) {
+    data.imgWidth = parseInt(data.imgWidth, 10) || 200;
+
+    const amazonUrl = data.aUrl
+      ? generateAmazonAffiliateLink(data.aUrl, "yusatosh-22")
+      : "";
+    const yahooUrl = isUsableHttpUrl(data.yUrl) ? data.yUrl.trim() : "";
+    const rakutenUrl = isUsableHttpUrl(data.rUrl)
+      ? generateRakutenAffiliateUrl(data.rUrl.trim())
+      : "";
+
+    if (!data.title || (!amazonUrl && !yahooUrl && !rakutenUrl)) {
       console.warn("kattene: missing required fields", data);
       el.innerHTML = "<p>パーツ情報が不完全です。</p>";
       return;
     }
 
-    // -----------------------------
-    // 描画処理
-    // -----------------------------
-    data.imgWidth = parseInt(data.imgWidth, 10) || 200;
-
-    const amazonUrl = generateAmazonAffiliateLink(data.aUrl, "yusatosh-22");
-    const rakutenUrl = data.rUrl ? generateRakutenAffiliateUrl(data.rUrl) : "";
-
     el.innerHTML = insKattene(
       data.title,
-      data.imgUrl,
+      data.imgUrl || "",
       data.imgWidth,
-      amazonUrl,
-      data.yUrl || "",
+      amazonUrl || "",
+      yahooUrl,
       rakutenUrl,
-      data.btnStyle || "kattene__btns __one",
+      data.btnStyle || "__three",
       data.desc || ""
     );
+
+    // キャッシュ済みの壊れた画像は onerror が発火しないことがあるため、
+    // 描画直後にも読み込み結果を確認して空白枠へ差し替える。
+    el.querySelectorAll(".kattene__imgpart img").forEach((img) => {
+      if (img.complete && img.naturalWidth === 0) {
+        katteneImageError(img);
+      }
+    });
   });
 });
 
