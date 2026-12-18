@@ -3,6 +3,27 @@
   const DEFAULT_HEIGHT = "170px";
   const SELECTOR = ".promo-card";
 
+  // カードJSONには生URLを書き、アフィリエイト変換は描画時に行う
+  // （商品JSONと同じ設計。変換関数は common.js の共通関数を使う。
+  //   Yahoo!と自ブログ等へのリンクはそのまま）
+  function convertCardUrl(url) {
+    try {
+      const host = new URL(url).hostname;
+      if ((host.includes("amazon.co.jp") || host.includes("amazon.com")) &&
+          typeof generateAmazonAffiliateLink === "function") {
+        return generateAmazonAffiliateLink(url, "yusatosh-22") || url;
+      }
+      if ((host === "rakuten.co.jp" || host.endsWith(".rakuten.co.jp")) &&
+          host !== "hb.afl.rakuten.co.jp" &&
+          typeof generateRakutenAffiliateUrl === "function") {
+        return generateRakutenAffiliateUrl(url);
+      }
+    } catch (e) {
+      // URLとして解釈できないものはそのまま使う
+    }
+    return url;
+  }
+
   const targets = document.querySelectorAll(SELECTOR);
   if (!targets.length) return;
 
@@ -20,7 +41,7 @@
 
         const html = `
           <div class="promo-card-wrapper">
-            <a href="${card.url}" class="promo-card__link" target="_blank" rel="noopener noreferrer">
+            <a href="${convertCardUrl(card.url)}" class="promo-card__link" target="_blank" rel="noopener noreferrer">
 
               <div class="promo-card__thumbnail"
                    style="background-image:url('${card.thumbnail}');">
