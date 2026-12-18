@@ -231,7 +231,10 @@ function generateAmazonAffiliateLink(url, affiliateId) {
             return `${url}&tag=${affiliateId}`;
         }
 
-        throw new Error("ASINが見つかりませんでした");
+        // セールイベント・タイムセール一覧などの一般URLは tag を付与する
+        // （カード部品の生URL変換用。商品JSONの既存動作には影響しない）
+        urlObj.searchParams.set("tag", affiliateId);
+        return urlObj.toString();
     } catch (error) {
         console.error("Amazonリンク生成エラー:", error.message);
         return null;
