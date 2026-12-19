@@ -113,6 +113,56 @@ function insKattene(title, imgUrl, imgWidth, aUrl, yUrl, rUrl, btnStyle, desc) {
 }
 
 // ===============================
+//  Amazon画像の表示時取得（Creators API / Cloudflare Worker経由）
+//  asins[0] があるカードは、表示時にWorkerから画像URLを取得して差し替える。
+//  取得できない場合はJSONのimgUrl（無ければ空白枠）のまま表示する。
+// ===============================
+const KATTENE_IMAGE_API = "https://ton3img.tonpukusan.workers.dev/image";
+
+async function katteneApplyApiImage(el, data, mainUrl) {
+  const asin = Array.isArray(data.asins) ? String(data.asins[0] || "").toUpperCase() : "";
+  if (!/^[A-Z0-9]{10}$/.test(asin)) return;
+  let imageUrl = "";
+  try {
+    const res = await fetch(`${KATTENE_IMAGE_API}?asin=${asin}`);
+    if (!res.ok) return;
+    const body = await res.json();
+    imageUrl = body && typeof body.imageUrl === "string" ? body.imageUrl : "";
+  } catch {
+    return; // フォールバック: 既存表示のまま
+  }
+  if (!isUsableHttpUrl(imageUrl)) return;
+
+  const holder = el.querySelector(".kattene__imgpart");
+  if (!holder) return;
+  const safeTitle = data.title ? escapeHTML(data.title) : "商品";
+  const img = document.createElement("img");
+  img.width = data.imgWidth;
+  img.alt = `${safeTitle}の商品画像`;
+  img.loading = "lazy";
+  img.onerror = () => {
+    // API画像が読めなければ元のimgUrl／空白枠へ戻す
+    holder.innerHTML = isUsableHttpUrl(data.imgUrl)
+      ? (mainUrl
+          ? `<a target="_blank" rel="noopener" href="${escapeHTML(mainUrl)}"><img src="${escapeHTML(data.imgUrl.trim())}" width="${data.imgWidth}" alt="${safeTitle}の商品画像" loading="lazy" onerror="katteneImageError(this)"></a>`
+          : `<img src="${escapeHTML(data.imgUrl.trim())}" width="${data.imgWidth}" alt="${safeTitle}の商品画像" loading="lazy" onerror="katteneImageError(this)">`)
+      : katteneNoImagePart(mainUrl, safeTitle);
+  };
+  img.src = imageUrl;
+  holder.innerHTML = "";
+  if (mainUrl) {
+    const a = document.createElement("a");
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.href = mainUrl;
+    a.appendChild(img);
+    holder.appendChild(a);
+  } else {
+    holder.appendChild(img);
+  }
+}
+
+// ===============================
 //  Kattene パーツの構築（data-json / data-cont 両対応）
 // ===============================
 document.addEventListener("DOMContentLoaded", () => {
@@ -198,6 +248,9 @@ document.addEventListener("DOMContentLoaded", () => {
         katteneImageError(img);
       }
     });
+
+    // ASINがあればAPI画像へ差し替えを試みる（失敗時は現表示のまま）
+    katteneApplyApiImage(el, data, amazonUrl || yahooUrl || rakutenUrl || "");
   });
 });
 
