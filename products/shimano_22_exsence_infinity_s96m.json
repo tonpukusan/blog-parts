@@ -1,22 +1,23 @@
 {
   "title": "シマノ 22エクスセンスインフィニティ S96M",
-  "imgUrl": "https://m.media-amazon.com/images/I/31XizHYOtOL._AC_.jpg",
+  "imgUrl": "",
   "imgWidth": 200,
-  "aUrl": "https://www.amazon.co.jp/dp/B07FZD6RMW/",
+  "aUrl": "https://www.amazon.co.jp/s?k=4969363354884",
   "yUrl": "https://shopping.yahoo.co.jp/search?jan=4969363354884",
   "rUrl": "https://search.rakuten.co.jp/search/mall/4969363354884/",
   "btnStyle": "__three",
   "desc": "シマノ最高峰シーバスロッドといえばこのエクスセンスインフィニティ。中でもMクラスはキャスタビリティ、感度に優れ、9.6ftのロングレングスでも重さを感じさせないモデルで、大型とのパワーファイトも多くなるサヨリパターンの釣りでも大活躍。",
-  "updatedAt": "2026-12-12",
-  "checkedAt": "2026-12-12",
-  "asins": [
-    "B07FZD6RMW"
-  ],
+  "updatedAt": "2026-12-19",
+  "checkedAt": "2026-12-19",
   "jans": [
     "4969363354884"
   ],
   "category": "fishing-rod",
   "tags": [
     "シーバス"
+  ],
+  "status": "ai-draft",
+  "needsReview": [
+    "imgUrl未設定（旧17モデルの画像・ASINを除去）"
   ]
 }
