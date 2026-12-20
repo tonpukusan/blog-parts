@@ -1,5 +1,5 @@
 {
-  "title": "ima シュナイダー13 （旧モデル）",
+  "title": "ima シュナイダー13",
   "imgUrl": "https://images-na.ssl-images-amazon.com/images/I/31VZFy2LrdL._AC_.jpg",
   "imgWidth": 200,
   "aUrl": "https://www.amazon.co.jp/s/ref=as_li_ss_tl?k=%E3%82%A2%E3%83%A0%E3%82%BA%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3+%E3%82%B7%E3%83%A5%E3%83%8A%E3%82%A4%E3%83%80%E3%83%BC13&__mk_ja_JP=%E3%82%AB%E3%82%BF%E3%82%AB%E3%83%8A&ref=nb_sb_noss&language=ja_JP",
@@ -8,5 +8,11 @@
   "btnStyle": "__three",
   "desc": "説明不要の小型メタルバイブレーションルアーの決定版。個人的には年間通じてバイブレーションルアーで釣るシーバスのうち、かなり高い割合をこのルアーでの釣果が占めています。ミノーやシンペンなどで使う普段のタックルでも全くストレスなく扱えるところも魅力の一つ。何色か持っていて決して損はないルアーです。レスポンスと強波動なら後ろアイですが、前アイで使った方が操作性や泳ぎの質はいいですね。",
   "category": "fishing-lure",
-  "tags": ["シーバス"]
+  "tags": [
+    "シーバス"
+  ],
+  "asins": [
+    "B0DYDQT21W"
+  ],
+  "updatedAt": "2026-12-20"
 }
