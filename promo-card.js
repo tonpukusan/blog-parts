@@ -50,7 +50,7 @@
                 <p class="promo-card__description">${card.description}</p>
 
                 <div class="promo-card__extra">
-                  <img src="${card.favicon}" width="16" height="16" alt="">
+                  <img src="${card.favicon}" width="16" height="16" alt="" onerror="this.style.display='none'">
                   <span class="site-url">${card.site}</span>
                 </div>
               </div>

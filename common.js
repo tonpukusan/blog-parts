@@ -162,6 +162,30 @@ async function katteneApplyApiImage(el, data, mainUrl) {
   }
 }
 
+
+// 旧ファイル名 -> 新ファイル名 の対応表（blog-parts/aliases.json）で読み替える。
+// 通常時（200）は呼ばれないため追加リクエストは発生しない。
+let katteneAliasesPromise = null;
+async function resolveKatteneAlias(jsonUrl) {
+  try {
+    const url = new URL(jsonUrl, location.href);
+    const file = decodeURIComponent(url.pathname.split("/").pop() || "");
+    if (!file.endsWith(".json")) return null;
+    if (!katteneAliasesPromise) {
+      const aliasesUrl = new URL("../aliases.json", url);
+      katteneAliasesPromise = fetch(aliasesUrl)
+        .then((r) => (r.ok ? r.json() : {}))
+        .catch(() => ({}));
+    }
+    const aliases = await katteneAliasesPromise;
+    const target = aliases && aliases[file];
+    if (!target || target === file) return null;
+    return new URL(target, url).href;
+  } catch {
+    return null;
+  }
+}
+
 // ===============================
 //  Kattene パーツの構築（data-json / data-cont 両対応）
 // ===============================
@@ -177,7 +201,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // -----------------------------
     if (jsonUrl) {
       try {
-        const res = await fetch(jsonUrl);
+        let res = await fetch(jsonUrl);
+        if (!res.ok) {
+          // エイリアス解決: リネーム済み旧ファイル名を aliases.json で新名へ読み替える
+          const aliasUrl = await resolveKatteneAlias(jsonUrl);
+          if (aliasUrl) res = await fetch(aliasUrl);
+        }
         if (!res.ok) throw new Error("fetch failed: " + res.status);
         data = await res.json();
       } catch (e) {
