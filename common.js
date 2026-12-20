@@ -114,56 +114,27 @@ function insKattene(title, imgUrl, imgWidth, aUrl, yUrl, rUrl, btnStyle, desc) {
 
 // ===============================
 //  Amazon画像の表示時取得（Creators API / Cloudflare Worker経由）
-//  asins[0] があるカードは初期imgUrlを読み込まず（空白枠で場所確保）、
-//  Workerから取得したAPI画像を表示する。取得失敗・タイムアウト時は
-//  JSONのimgUrl（無ければ空白枠）へフォールバックする。
-//  初期画像とAPI画像の二重読み込みを避けるための方式（2026-12-20）。
+//  asins[0] があるカードは、表示時にWorkerから画像URLを取得して差し替える。
+//  取得できない場合はJSONのimgUrl（無ければ空白枠）のまま表示する。
 // ===============================
 const KATTENE_IMAGE_API = "https://ton3img.tonpukusan.workers.dev/image";
-// Workerキャッシュヒット時は即応答し、API呼び出し時も通常1秒前後。
-// 2.5秒を超えたら障害とみなしてimgUrl表示へ切り替える
-// （空白枠のまま長く待たせない／通常応答を切り捨てない中間値）。
-const KATTENE_IMAGE_API_TIMEOUT_MS = 2500;
-
-function katteneRepresentativeAsin(data) {
-  const asin = Array.isArray(data.asins) ? String(data.asins[0] || "").toUpperCase() : "";
-  return /^[A-Z0-9]{10}$/.test(asin) ? asin : "";
-}
-
-// フォールバック表示（JSONのimgUrl、無ければ空白枠）へ戻す
-function katteneRestoreFallbackImage(holder, data, mainUrl) {
-  const safeTitle = data.title ? escapeHTML(data.title) : "商品";
-  holder.innerHTML = isUsableHttpUrl(data.imgUrl)
-    ? (mainUrl
-        ? `<a target="_blank" rel="noopener" href="${escapeHTML(mainUrl)}"><img src="${escapeHTML(data.imgUrl.trim())}" width="${data.imgWidth}" alt="${safeTitle}の商品画像" loading="lazy" onerror="katteneImageError(this)"></a>`
-        : `<img src="${escapeHTML(data.imgUrl.trim())}" width="${data.imgWidth}" alt="${safeTitle}の商品画像" loading="lazy" onerror="katteneImageError(this)">`)
-    : katteneNoImagePart(mainUrl, safeTitle);
-}
 
 async function katteneApplyApiImage(el, data, mainUrl) {
-  const asin = katteneRepresentativeAsin(data);
-  if (!asin) return;
-  const holder = el.querySelector(".kattene__imgpart");
-  if (!holder) return;
+  const asin = Array.isArray(data.asins) ? String(data.asins[0] || "").toUpperCase() : "";
+  if (!/^[A-Z0-9]{10}$/.test(asin)) return;
   let imageUrl = "";
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), KATTENE_IMAGE_API_TIMEOUT_MS);
   try {
-    const res = await fetch(`${KATTENE_IMAGE_API}?asin=${asin}`, { signal: controller.signal });
-    if (!res.ok) throw new Error("image api failed: " + res.status);
+    const res = await fetch(`${KATTENE_IMAGE_API}?asin=${asin}`);
+    if (!res.ok) return;
     const body = await res.json();
     imageUrl = body && typeof body.imageUrl === "string" ? body.imageUrl : "";
   } catch {
-    katteneRestoreFallbackImage(holder, data, mainUrl);
-    return;
-  } finally {
-    clearTimeout(timer);
+    return; // フォールバック: 既存表示のまま
   }
-  if (!isUsableHttpUrl(imageUrl)) {
-    katteneRestoreFallbackImage(holder, data, mainUrl);
-    return;
-  }
+  if (!isUsableHttpUrl(imageUrl)) return;
 
+  const holder = el.querySelector(".kattene__imgpart");
+  if (!holder) return;
   const safeTitle = data.title ? escapeHTML(data.title) : "商品";
   const img = document.createElement("img");
   img.width = data.imgWidth;
@@ -171,7 +142,11 @@ async function katteneApplyApiImage(el, data, mainUrl) {
   img.loading = "lazy";
   img.onerror = () => {
     // API画像が読めなければ元のimgUrl／空白枠へ戻す
-    katteneRestoreFallbackImage(holder, data, mainUrl);
+    holder.innerHTML = isUsableHttpUrl(data.imgUrl)
+      ? (mainUrl
+          ? `<a target="_blank" rel="noopener" href="${escapeHTML(mainUrl)}"><img src="${escapeHTML(data.imgUrl.trim())}" width="${data.imgWidth}" alt="${safeTitle}の商品画像" loading="lazy" onerror="katteneImageError(this)"></a>`
+          : `<img src="${escapeHTML(data.imgUrl.trim())}" width="${data.imgWidth}" alt="${safeTitle}の商品画像" loading="lazy" onerror="katteneImageError(this)">`)
+      : katteneNoImagePart(mainUrl, safeTitle);
   };
   img.src = imageUrl;
   holder.innerHTML = "";
@@ -184,6 +159,30 @@ async function katteneApplyApiImage(el, data, mainUrl) {
     holder.appendChild(a);
   } else {
     holder.appendChild(img);
+  }
+}
+
+
+// 旧ファイル名 -> 新ファイル名 の対応表（blog-parts/aliases.json）で読み替える。
+// 通常時（200）は呼ばれないため追加リクエストは発生しない。
+let katteneAliasesPromise = null;
+async function resolveKatteneAlias(jsonUrl) {
+  try {
+    const url = new URL(jsonUrl, location.href);
+    const file = decodeURIComponent(url.pathname.split("/").pop() || "");
+    if (!file.endsWith(".json")) return null;
+    if (!katteneAliasesPromise) {
+      const aliasesUrl = new URL("../aliases.json", url);
+      katteneAliasesPromise = fetch(aliasesUrl)
+        .then((r) => (r.ok ? r.json() : {}))
+        .catch(() => ({}));
+    }
+    const aliases = await katteneAliasesPromise;
+    const target = aliases && aliases[file];
+    if (!target || target === file) return null;
+    return new URL(target, url).href;
+  } catch {
+    return null;
   }
 }
 
@@ -202,7 +201,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // -----------------------------
     if (jsonUrl) {
       try {
-        const res = await fetch(jsonUrl);
+        let res = await fetch(jsonUrl);
+        if (!res.ok) {
+          // エイリアス解決: リネーム済み旧ファイル名を aliases.json で新名へ読み替える
+          const aliasUrl = await resolveKatteneAlias(jsonUrl);
+          if (aliasUrl) res = await fetch(aliasUrl);
+        }
         if (!res.ok) throw new Error("fetch failed: " + res.status);
         data = await res.json();
       } catch (e) {
@@ -255,11 +259,9 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // ASINがあるカードはAPI画像待ちの空白枠で描画し、初期imgUrlを
-    // 読み込まない（二重読み込み防止）。失敗時はimgUrlへ戻す。
     el.innerHTML = insKattene(
       data.title,
-      katteneRepresentativeAsin(data) ? "" : (data.imgUrl || ""),
+      data.imgUrl || "",
       data.imgWidth,
       amazonUrl || "",
       yahooUrl,
