@@ -7,7 +7,12 @@
   "rUrl": "https://search.rakuten.co.jp/search/mall/HEIGHTEN%20S-27",
   "btnStyle": "__three",
   "desc": "",
-  "asins": ["B0FGKS99WK"],
+  "asins": [
+    "B0FGKS99WK"
+  ],
   "category": "fishing-reel",
-  "tags": ["リールパーツ"]
+  "tags": [
+    "リールパーツ"
+  ],
+  "updatedAt": "2026-12-20"
 }
