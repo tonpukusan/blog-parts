@@ -10,5 +10,9 @@
   "updatedAt": "2026-12-12",
   "checkedAt": "2026-12-12",
   "asins": ["B005CX67NO"],
+  "jans": [
+    "4562243912084",
+    "4562243917973"
+  ],
   "category": "fishing-gear"
 }
