@@ -7,9 +7,11 @@
   "rUrl": "https://search.rakuten.co.jp/search/mall/%E5%A4%A2%E5%B1%8B%E3%82%A2%E3%83%AB%E3%83%9F%E3%82%BB%E3%83%B3%E3%82%B7%E3%83%86%E3%82%A3%E3%83%96%E3%83%8E%E3%83%96A%E3%82%BF%E3%82%A4%E3%83%97/",
   "btnStyle": "__three",
   "desc": "シビアな条件でも集中可能金属素材ならではの高感度。水中の情報を指先まで伝える高感度ハンドルノブ。",
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-21",
   "checkedAt": "2026-12-12",
-  "asins": ["B07GZ5X6DQ"],
+  "asins": [
+    "B07GZ5X6DQ"
+  ],
   "jans": [
     "4969363039989",
     "4969363031235",
@@ -17,5 +19,7 @@
     "4969363030894"
   ],
   "category": "fishing-reel",
-  "tags": ["リールパーツ"]
+  "tags": [
+    "リールパーツ"
+  ]
 }
