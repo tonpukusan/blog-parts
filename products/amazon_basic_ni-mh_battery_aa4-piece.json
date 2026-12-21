@@ -10,5 +10,9 @@
   "updatedAt": "2026-12-12",
   "checkedAt": "2026-12-12",
   "asins": ["B00CWNMR5Y"],
+  "jans": [
+    "841710104769",
+    "840095888707"
+  ],
   "category": "electronics"
 }
