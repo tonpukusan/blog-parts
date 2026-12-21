@@ -1,5 +1,5 @@
 {
-  "title": "シマノ ワールドシャウラ2832RS-2",
+  "title": "シマノ '19ワールドシャウラ 2832RS-2",
   "imgUrl": "https://images-na.ssl-images-amazon.com/images/I/312dHYRV9QL._AC_.jpg",
   "imgWidth": 200,
   "aUrl": "https://www.amazon.co.jp/dp/B079YXKXK8",
@@ -7,12 +7,16 @@
   "rUrl": "https://product.rakuten.co.jp/product/-/7ec75f6ddea3514beef58e54fca058c0/",
   "btnStyle": "__three",
   "desc": "抜群のハリと感度で、アベレージサイズが大きいフィールドや秋のパワフルなランカー相手の決定版ロッドといえばこれ。",
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-21",
   "checkedAt": "2026-12-12",
-  "asins": ["B079YXKXK8"],
+  "asins": [
+    "B079YXKXK8"
+  ],
   "jans": [
     "4969363392442"
   ],
   "category": "fishing-rod",
-  "tags": ["フリースタイル"]
+  "tags": [
+    "フリースタイル"
+  ]
 }
