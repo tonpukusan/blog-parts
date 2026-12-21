@@ -1,0 +1,25 @@
+{
+  "title": "Pazdesign ディブル55TG",
+  "imgUrl": "",
+  "imgWidth": 200,
+  "aUrl": "https://www.amazon.co.jp/s?k=4513944045243%7C4513944050216",
+  "yUrl": "https://shopping.yahoo.co.jp/search?jan=4513944045243,4513944050216",
+  "rUrl": "https://search.rakuten.co.jp/search/mall/4513944045243+4513944050216/?st=O",
+  "btnStyle": "__three",
+  "desc": "Pazdesign ディブル55のタングステンモデル。55mm・10.5gで、ノーマル（55S、7g）とは別商品。代表カラー: #215 パールキャンディー、#218 レッドベリーギーゴ。",
+  "updatedAt": "2026-12-21",
+  "checkedAt": "2026-12-21",
+  "jans": [
+    "4513944045243",
+    "4513944050216"
+  ],
+  "status": "ai-draft",
+  "needsReview": [
+    "imgUrl未設定",
+    "desc要確認"
+  ],
+  "category": "fishing-lure",
+  "tags": [
+    "シーバス"
+  ]
+}
