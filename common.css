@@ -536,7 +536,8 @@ body {
         （タックルデータ／X月の○○釣行記はコチラ！）
 *****************************************/
 /* 本文H2（テーマ側 #single-content h2: ブランドカラー帯・2.26rem）より
-   一段落とす共通クラス。薄い青灰背景＋左ボーダーのみ、小さめ文字。
+   一段落とす共通クラス。案B採用（2026-12-21 とんぷく選択）:
+   背景なし・左ボーダー＋薄い下線のみ、小さめ文字。
    テーマ側がIDセレクタのため .post-body 指定だけでは詳細度で負ける。
    #single-content 指定を併記して確実に上書きする
    （本文コンテナは class="post-body" id="single-content" の同一要素）。 */
@@ -545,17 +546,18 @@ body {
   font-size: 1.9rem;
   font-weight: bold;
   line-height: 1.35;
-  padding: .55em .7em;
+  padding: .35em .6em .45em;
   margin-top: 1.8em;
   margin-bottom: .9em;
-  background: #eef2f6;
-  color: #243a4d;
-  border-left: 5px solid #46617a;
-  border-radius: 2px;
+  background: transparent;
+  color: #454545;
+  border-left: 5px solid #778899;
+  border-bottom: 1px solid #d7dee6;
+  border-radius: 0;
 }
 
 /* モバイルでは本文H2が1.9remになるため、末尾見出しも一段落とす */
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   #single-content h2.ton3-h2-end,
   .post-body h2.ton3-h2-end {
     font-size: 1.7rem;
