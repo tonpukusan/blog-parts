@@ -68,16 +68,75 @@
     return { label: label, name: label.replace(/^[a-z]+_/, "") };
   }
 
+
+  // サイドバー ラベルウィジェット整形 (2026-12-21)
+  // 全ラベル一覧をファセット別グループ + 接頭辞なし表示に組み替える。
+  // ブランドは扱いブランドの目安として全部常時表示。s_/st_/p_ は出さない。
+  var NAV_GROUPS = [
+    ["c_", "大分類"], ["f_", "釣種"], ["t_", "記事タイプ"], ["i_", "アイテム"],
+    ["l_", "釣り場"], ["fs_", "釣法"], ["k_", "テーマ"], ["b_", "ブランド"]
+  ];
+  function groupLabels(labels) {
+    return NAV_GROUPS.map(function (g) {
+      return {
+        prefix: g[0], title: g[1],
+        labels: labels.filter(function (l) { return prefixOf(l) === g[0]; })
+      };
+    }).filter(function (g) { return g.labels.length; });
+  }
+  function buildLabelNav() {
+    var widget = document.querySelector(".list-label-widget-content");
+    if (!widget) return;
+    var links = widget.querySelectorAll("li a, li span");
+    var byLabel = {};
+    var labels = [];
+    links.forEach(function (a) {
+      var name = a.textContent.trim();
+      if (name && !byLabel[name]) { byLabel[name] = a.href || ""; labels.push(name); }
+    });
+    if (!labels.length) return;
+    var style = document.createElement("style");
+    style.textContent =
+      ".ton3-label-nav h3{font-size:90%;margin:.8em 0 .3em}" +
+      ".ton3-label-nav .ton3-chips{display:flex;flex-wrap:wrap;gap:.3em}" +
+      ".ton3-label-nav .ton3-chips a{border:1px solid #bbb;border-radius:999px;" +
+      "padding:.05em .6em;font-size:85%;line-height:1.6;text-decoration:none}";
+    document.head.appendChild(style);
+    var nav = document.createElement("div");
+    nav.className = "ton3-label-nav";
+    groupLabels(labels).forEach(function (group) {
+      var h = document.createElement("h3");
+      h.textContent = group.title;
+      nav.appendChild(h);
+      var chips = document.createElement("div");
+      chips.className = "ton3-chips";
+      group.labels.forEach(function (label) {
+        var a = document.createElement("a");
+        a.href = byLabel[label] || ("/search/label/" + encodeURIComponent(label));
+        a.textContent = label.replace(/^[a-z]+_/, "");
+        chips.appendChild(a);
+      });
+      nav.appendChild(chips);
+    });
+    widget.innerHTML = "";
+    widget.appendChild(nav);
+    var title = widget.closest(".widget") && widget.closest(".widget").querySelector("h2");
+    if (title && title.textContent.trim() === "Categories") title.textContent = "カテゴリ・ブランド";
+  }
+
   // Node テスト用エクスポート (ブラウザでは無効)
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
       selectSourceLabels: selectSourceLabels,
       scoreCandidate: scoreCandidate,
       breadcrumbLabel: breadcrumbLabel,
+      groupLabels: groupLabels,
       normalizeUrl: normalizeUrl
     };
     return;
   }
+
+  try { buildLabelNav(); } catch (e) { console.error("label nav error:", e); }
 
   var config = window.ton3Related;
   var container = document.getElementById("mrp-content");

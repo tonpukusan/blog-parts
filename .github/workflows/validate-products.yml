@@ -1,0 +1,27 @@
+name: Validate products
+
+on:
+  push:
+    paths:
+      - "products/**"
+      - "aliases.json"
+      - "tools/validate_products.py"
+      - ".github/workflows/validate-products.yml"
+  pull_request:
+    paths:
+      - "products/**"
+      - "aliases.json"
+      - "tools/validate_products.py"
+      - ".github/workflows/validate-products.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate product JSON
+        run: python tools/validate_products.py
