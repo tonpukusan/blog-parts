@@ -16,10 +16,15 @@
     "4539625198381",
     "4539625198411"
   ],
+  "asins": [
+    "B09W5HB9ZL",
+    "B09W5FGNLT",
+    "B09W5GD5QF",
+    "B09W5FX1KL",
+    "B09W5FG2WR"
+  ],
   "status": "ai-draft",
   "needsReview": [
-    "imgUrl未設定",
-    "ASIN未設定（マットチャート代表）",
     "desc要確認"
   ],
   "category": "fishing-lure",
