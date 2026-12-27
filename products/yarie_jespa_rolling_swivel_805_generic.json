@@ -1,0 +1,23 @@
+{
+  "title": "ヤリエ ジェスパ ローリングスイベル 805",
+  "imgUrl": "",
+  "imgWidth": 200,
+  "aUrl": "https://www.amazon.co.jp/s?k=4511135020024",
+  "yUrl": "https://shopping.yahoo.co.jp/search?jan=4511135020024",
+  "rUrl": "https://search.rakuten.co.jp/search/mall/4511135020024/?st=O",
+  "btnStyle": "__three",
+  "desc": "ヤリエのローリングスイベル。16号で30lbの強度をうたう小型サルカンで、ライトゲームやフィネスなシーバス向け。",
+  "updatedAt": "2026-12-28",
+  "checkedAt": "2026-12-28",
+  "jans": [
+    "4511135020024"
+  ],
+  "status": "ai-draft",
+  "needsReview": [
+    "desc要確認",
+    "ASIN未確認",
+    "JAN一部未確認",
+    "現行815との関係要確認"
+  ],
+  "category": "fishing-hook-rig"
+}
