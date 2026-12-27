@@ -105,5 +105,13 @@
   "ygk_realdtex_0.3.json": "ygk_lonfort_real_dtex_generic.json",
   "ygk_realdtex_0.4.json": "ygk_lonfort_real_dtex_generic.json",
   "ygk_realdtex_0.5.json": "ygk_lonfort_real_dtex_generic.json",
-  "zipbaits_zbl_x-rtigger.json": "zipbaits_zbl_x-trigger.json"
+  "zipbaits_zbl_x-rtigger.json": "zipbaits_zbl_x-trigger.json",
+  "shimano_dialuna.json": "shimano_23_dialuna_generic.json",
+  "shimano_dialuna_s86l-s.json": "shimano_18_dialuna_s86l-s.json",
+  "shimano_soarexr_s76ul-t.json": "shimano_21_soare_xr_s76ul-t.json",
+  "shimano_soarexr_s80ul_-s.json": "shimano_21_soare_xr_s80ul_-s.json",
+  "shimano_soarexr_500spg.json": "shimano_21_soare_xr_500spg.json",
+  "shimano_soare_xr_c2000sspg.json": "shimano_21_soare_xr_c2000sspg.json",
+  "shimano_soare_xr_c2000sshg.json": "shimano_21_soare_xr_c2000sshg.json",
+  "shimano_soare_xr_500spg_spool.json": "shimano_21_soare_xr_500spg_spool.json"
 }
