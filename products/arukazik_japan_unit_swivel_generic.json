@@ -2,13 +2,16 @@
   "title": "アルカジックジャパン ユニットスイベル",
   "imgUrl": "",
   "imgWidth": 200,
-  "aUrl": "https://www.amazon.co.jp/s?k=4562337255066|4562337255073|4562337255080|4562337255097",
+  "aUrl": "https://www.amazon.co.jp/dp/B0081VQI2O/",
   "yUrl": "https://shopping.yahoo.co.jp/search?jan=4562337255066,4562337255073,4562337255080,4562337255097",
   "rUrl": "https://search.rakuten.co.jp/search/mall/4562337255066+4562337255073+4562337255080+4562337255097/?st=O",
   "btnStyle": "__three",
   "desc": "フロートリグ等の繊細な演出を妨げない、オリジナル軽量設計の極小スイベル。#14は0.03gで、リグ全体の動きへの干渉とライントラブルを抑えます。",
   "updatedAt": "2026-12-28",
   "checkedAt": "2026-12-28",
+  "asins": [
+    "B0081VQI2O"
+  ],
   "jans": [
     "4562337255066",
     "4562337255073",
@@ -18,7 +21,6 @@
   "status": "ai-draft",
   "needsReview": [
     "desc要確認",
-    "ASIN未確認",
     "強度数値未確認"
   ],
   "category": "fishing-hook-rig"

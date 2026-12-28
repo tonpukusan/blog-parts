@@ -2,13 +2,16 @@
   "title": "Fishing Fighters 鉄腕スーパーSUSスイベル",
   "imgUrl": "",
   "imgWidth": 200,
-  "aUrl": "https://www.amazon.co.jp/s?k=4582364331663|4582364331731|4582364331755|4582364331762|4582364331779",
+  "aUrl": "https://www.amazon.co.jp/dp/B012XBC3KI/",
   "yUrl": "https://shopping.yahoo.co.jp/search?jan=4582364331663,4582364331731,4582364331755,4582364331762,4582364331779",
   "rUrl": "https://search.rakuten.co.jp/search/mall/4582364331663+4582364331731+4582364331755+4582364331762+4582364331779/?st=O",
   "btnStyle": "__three",
   "desc": "素材から開発した高強度ステンレス鋼を採用した、オールステンレスの超軽量・超高強度スイベル。#28は0.031gで20lb、ワンサイズダウンしたタックル構成を可能にします。",
   "updatedAt": "2026-12-28",
   "checkedAt": "2026-12-28",
+  "asins": [
+    "B012XBC3KI"
+  ],
   "jans": [
     "4582364331663",
     "4582364331731",
@@ -19,7 +22,6 @@
   "status": "ai-draft",
   "needsReview": [
     "desc要確認",
-    "ASIN未確認",
     "JAN一部未確認（#24・#10等）"
   ],
   "category": "fishing-hook-rig"
