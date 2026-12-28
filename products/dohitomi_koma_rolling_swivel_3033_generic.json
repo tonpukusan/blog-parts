@@ -2,13 +2,16 @@
   "title": "土肥富 コマ印 ローリングスイベル 3033",
   "imgUrl": "",
   "imgWidth": 200,
-  "aUrl": "https://www.amazon.co.jp/s?k=4548998013887|4548998013818",
+  "aUrl": "https://www.amazon.co.jp/dp/B0FHJPDM8X/",
   "yUrl": "https://shopping.yahoo.co.jp/search?jan=4548998013887,4548998013818",
   "rUrl": "https://search.rakuten.co.jp/search/mall/4548998013887+4548998013818/?st=O",
   "btnStyle": "__three",
   "desc": "コマ印3033のローリングスイベル黒。#10は10個入り・自重0.07g・強度19kgで、細仕掛け向けの小型サイズから大型号まで選べます。",
   "updatedAt": "2026-12-28",
   "checkedAt": "2026-12-28",
+  "asins": [
+    "B0FHJPDM8X"
+  ],
   "jans": [
     "4548998013887",
     "4548998013818"
@@ -16,7 +19,6 @@
   "status": "ai-draft",
   "needsReview": [
     "desc要確認",
-    "ASIN未確認",
     "JAN一部未確認"
   ],
   "category": "fishing-hook-rig"
