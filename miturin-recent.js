@@ -124,7 +124,9 @@
       var shown = items.filter(function (i) { return i.date >= cutoffIso; });
       var oldest = shown[shown.length - 1].date;
 
-      targets.forEach(function (el) {
+      targets.forEach(function (host) {
+        // Shadow DOM内に描画し、AdSense自動広告が一覧の途中に割り込まないようにする
+        var el = host.shadowRoot || host.attachShadow({ mode: "open" });
         var rows = shown
           .map(function (i, idx) {
             var img = i.asin
