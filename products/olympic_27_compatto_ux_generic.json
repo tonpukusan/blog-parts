@@ -1,0 +1,27 @@
+{
+  "title": "オリムピック 27コンパットUX",
+  "imgUrl": "",
+  "imgWidth": 200,
+  "aUrl": "https://www.amazon.co.jp/s?k=%E3%82%AA%E3%83%AA%E3%83%A0%E3%83%94%E3%83%83%E3%82%AF+%E3%82%B3%E3%83%B3%E3%83%91%E3%83%83%E3%83%88UX",
+  "yUrl": "https://shopping.yahoo.co.jp/search?p=%E3%82%AA%E3%83%AA%E3%83%A0%E3%83%94%E3%83%83%E3%82%AF+%E3%82%B3%E3%83%B3%E3%83%91%E3%83%83%E3%83%88UX",
+  "rUrl": "https://search.rakuten.co.jp/search/mall/%E3%82%AA%E3%83%AA%E3%83%A0%E3%83%94%E3%83%83%E3%82%AF%20%E3%82%B3%E3%83%B3%E3%83%91%E3%83%83%E3%83%88UX/",
+  "btnStyle": "__three",
+  "desc": "オリムピックの4ピースパックロッド、27コンパットUX（COMPATTO UX）。GCOMUS-604UL-HS／654L-HS／764ML-Tの全3機種で、メーカー希望本体価格33,000〜35,000円（税抜）です。",
+  "updatedAt": "2026-12-31",
+  "checkedAt": "2026-12-31",
+  "asins": [],
+  "jans": [
+    "4571105697144"
+  ],
+  "status": "ai-draft",
+  "needsReview": [
+    "desc要確認",
+    "JANは764ML-Tのみ判明（4571105697144）、他2機種未確認のため名前検索",
+    "ASIN未確認"
+  ],
+  "category": "fishing-rod",
+  "tags": [
+    "ライトゲーム",
+    "シーバス"
+  ]
+}
