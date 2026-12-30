@@ -59,7 +59,7 @@
     ".mh-price .mh-asof{color:#666;font-weight:normal;font-size:11.5px}" +
     ".mh-deal{background:#cc0c39;color:#fff;border-radius:4px;padding:1px 7px;font-size:11.5px;font-weight:bold}" +
     ".mh-btn{flex:0 0 auto;background:#ff9900;color:#111!important;font-weight:bold;text-decoration:none;border-radius:6px;padding:8px 10px;font-size:13px;white-space:nowrap}" +
-    ".mh-more{display:block;margin:14px auto 0;padding:10px 22px;border:1px solid #2e7d32;background:#fff;color:#2e7d32;border-radius:999px;font-size:14px;cursor:pointer}" +
+    ".mh-more{display:block;width:100%;margin:14px 0 0;padding:16px;border:2px solid #2e7d32;background:#2e7d32;color:#fff;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}" +
     "@media(max-width:560px){.mh-item{flex-wrap:wrap}.mh-btn{margin-left:84px}}";
 
   function loadExtras(img) {
@@ -171,8 +171,8 @@
           .join("");
         var more =
           shown.length > INITIAL
-            ? '<button class="mh-more" type="button">残り' +
-              (shown.length - INITIAL) + "件を表示する</button>"
+            ? '<button class="mh-more" type="button">続きを見る（残り' +
+              (shown.length - INITIAL) + "件）</button>"
             : "";
         el.innerHTML =
           "<style>" + CSS + "</style>" +
