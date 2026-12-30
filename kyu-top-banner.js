@@ -31,6 +31,12 @@
   function init() {
     var container = document.getElementById('kyu-top-banner');
     if (!container || !window.fetch) return;
+    /* 密林偵察記事は kyu-miturin-banner.js のマーカーを優先し、こちらは出さない */
+    var labels = document.querySelectorAll(
+      '.single-header-category-item, .single-footer-category-item');
+    for (var i = 0; i < labels.length; i++) {
+      if ((labels[i].textContent || '').trim() === '密林偵察') return;
+    }
     fetch(JSON_URL).then(function (r) { return r.json(); })
       .then(function (data) {
         if (!data || !data.banners) return;
