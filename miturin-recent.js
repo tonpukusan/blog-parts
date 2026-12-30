@@ -124,7 +124,14 @@
       var shown = items.filter(function (i) { return i.date >= cutoffIso; });
       var oldest = shown[shown.length - 1].date;
 
-      targets.forEach(function (el) {
+      targets.forEach(function (host) {
+        // Shadow DOM内に描画し、AdSense自動広告が一覧の途中に割り込まないようにする
+        // 見出しはSEOのためShadow DOMの外（通常DOM）に置く
+        host.innerHTML =
+          '<h2 class="mh-h2">直近の偵察内容（' + fmtDate(oldest) + "〜" + fmtDate(latest) + "）</h2>" +
+          '<div class="miturin-recent-body"></div>';
+        var bodyEl = host.querySelector(".miturin-recent-body");
+        var el = bodyEl.shadowRoot || bodyEl.attachShadow({ mode: "open" });
         var rows = shown
           .map(function (i, idx) {
             var img = i.asin
@@ -155,7 +162,6 @@
         el.innerHTML =
           "<style>" + CSS + "</style>" +
           '<section class="mh-recent">' +
-          "<h2>直近の偵察内容（" + fmtDate(oldest) + "〜" + fmtDate(latest) + "）</h2>" +
           '<p class="mh-note">Amazonで見つけたお買い得アイテムは、Xの' +
           '<a href="https://x.com/search?q=%23%E5%AF%86%E6%9E%97%E5%81%B5%E5%AF%9F%20from%3Atonpuku3&src=typed_query&f=live" target="_blank" rel="noopener">#密林偵察</a>' +
           "でも公開しています。以下はその直近分の一覧です。" +
