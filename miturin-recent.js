@@ -25,6 +25,15 @@
     }
     return url;
   }
+  function amazonUrlSearch(text) {
+    // ASINが取れなかった投稿は、商品名らしき部分でAmazon検索への入口を付ける
+    var q = String(text).replace(/現在.*$/, "").trim().slice(0, 60);
+    var url = "https://www.amazon.co.jp/s?k=" + encodeURIComponent(q);
+    if (typeof generateAmazonAffiliateLink === "function") {
+      return generateAmazonAffiliateLink(url, "yusatosh-22") || url;
+    }
+    return url;
+  }
   function fmtDate(iso) {
     var p = iso.split("-");
     return Number(p[1]) + "月" + Number(p[2]) + "日";
@@ -142,7 +151,9 @@
             var btn = i.asin
               ? '<a class="mh-btn" href="' + esc(amazonUrl(i.asin)) +
                 '" target="_blank" rel="nofollow noopener sponsored">Amazonで見る</a>'
-              : "";
+              : '<a class="mh-btn" href="' +
+                esc(amazonUrlSearch(i.text)) +
+                '" target="_blank" rel="nofollow noopener sponsored">Amazonで探す</a>';
             return (
               '<li class="mh-item"' + (idx >= INITIAL ? " hidden" : "") + ">" +
               img +
