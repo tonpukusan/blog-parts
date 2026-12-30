@@ -1,0 +1,28 @@
+{
+  "title": "リップルフィッシャー RealCrescent 2027",
+  "imgUrl": "",
+  "imgWidth": 200,
+  "aUrl": "https://www.amazon.co.jp/s?k=%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%AF%E3%83%AC%E3%82%BB%E3%83%B3%E3%83%88+RC-75B",
+  "yUrl": "https://shopping.yahoo.co.jp/search?p=%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%AF%E3%83%AC%E3%82%BB%E3%83%B3%E3%83%88+RC-75B",
+  "rUrl": "https://search.rakuten.co.jp/search/mall/%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%AF%E3%83%AC%E3%82%BB%E3%83%B3%E3%83%88%20RC-75B/",
+  "btnStyle": "__three",
+  "desc": "リップルフィッシャーのライトゲームロッド、RealCrescentの2027年モデル。公式ではベイトモデルのRC-75B（68,000円・税抜）が確認できています。各リンクではRC-75Bを検索します（2026-12-31時点）。",
+  "updatedAt": "2026-12-31",
+  "checkedAt": "2026-12-31",
+  "asins": [],
+  "jans": [
+    "4580397943112"
+  ],
+  "status": "ai-draft",
+  "needsReview": [
+    "desc要確認",
+    "JANはRC-75Bのみ公式確認（4580397943112）、他機種・ラインナップ未確認",
+    "ASIN未確認",
+    "ラインナップ確定後に検索語見直し"
+  ],
+  "category": "fishing-rod",
+  "tags": [
+    "アジング",
+    "ライトゲーム"
+  ]
+}

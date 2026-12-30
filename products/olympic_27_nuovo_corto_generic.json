@@ -1,0 +1,25 @@
+{
+  "title": "オリムピック 27ヌーボコルト",
+  "imgUrl": "",
+  "imgWidth": 200,
+  "aUrl": "https://www.amazon.co.jp/s?k=%E3%82%AA%E3%83%AA%E3%83%A0%E3%83%94%E3%83%83%E3%82%AF+%E3%83%8C%E3%83%BC%E3%83%9C%E3%82%B3%E3%83%AB%E3%83%88",
+  "yUrl": "https://shopping.yahoo.co.jp/search?p=%E3%82%AA%E3%83%AA%E3%83%A0%E3%83%94%E3%83%83%E3%82%AF+%E3%83%8C%E3%83%BC%E3%83%9C%E3%82%B3%E3%83%AB%E3%83%88",
+  "rUrl": "https://search.rakuten.co.jp/search/mall/%E3%82%AA%E3%83%AA%E3%83%A0%E3%83%94%E3%83%83%E3%82%AF%20%E3%83%8C%E3%83%BC%E3%83%9C%E3%82%B3%E3%83%AB%E3%83%88/",
+  "btnStyle": "__three",
+  "desc": "オリムピックのアジングロッド、27ヌーボコルト。全7機種で、多くは2027年春頃発売予定（612UL-TS・832ML-HS+は秋頃予定）です。",
+  "updatedAt": "2026-12-31",
+  "checkedAt": "2026-12-31",
+  "asins": [],
+  "jans": [],
+  "status": "ai-draft",
+  "needsReview": [
+    "desc要確認",
+    "JAN未公表",
+    "ASIN未確認"
+  ],
+  "category": "fishing-rod",
+  "tags": [
+    "アジング",
+    "ライトゲーム"
+  ]
+}
