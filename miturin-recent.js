@@ -115,9 +115,12 @@
       var items = (data.items || []).slice();
       if (!items.length) return;
       var latest = items[0].date;
-      var cutoff = new Date(latest + "T00:00:00");
-      cutoff.setDate(cutoff.getDate() - (WINDOW_DAYS - 1));
-      var cutoffIso = cutoff.toISOString().slice(0, 10);
+      var lp = latest.split("-").map(Number);
+      var cutoff = new Date(lp[0], lp[1] - 1, lp[2] - (WINDOW_DAYS - 1));
+      var cutoffIso =
+        cutoff.getFullYear() + "-" +
+        String(cutoff.getMonth() + 1).padStart(2, "0") + "-" +
+        String(cutoff.getDate()).padStart(2, "0");
       var shown = items.filter(function (i) { return i.date >= cutoffIso; });
       var oldest = shown[shown.length - 1].date;
 
