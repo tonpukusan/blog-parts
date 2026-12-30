@@ -39,6 +39,7 @@
     ".mh-recent h2{font-size:20px;margin:0 0 8px}" +
     ".mh-note{background:#f4f7f4;border-left:4px solid #2e7d32;padding:10px 12px;margin:0 0 12px;font-size:13.5px}" +
     ".mh-list{list-style:none;margin:0;padding:0}" +
+    ".mh-item[hidden]{display:none}" +
     ".mh-item{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid #e3e8e3}" +
     ".mh-thumb{flex:0 0 72px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:#fafafa;border:1px solid #eee;border-radius:6px;overflow:hidden}" +
     ".mh-thumb img{max-width:72px;max-height:72px;object-fit:contain}" +
