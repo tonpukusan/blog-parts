@@ -6,9 +6,9 @@
   "yUrl": "https://shopping.yahoo.co.jp/search?jan=4511135020024",
   "rUrl": "https://search.rakuten.co.jp/search/mall/4511135020024/?st=O",
   "btnStyle": "__three",
-  "desc": "ヤリエのローリングスイベル。16号で30lbの強度をうたう小型サルカンで、ライトゲームやフィネスなシーバス向け。",
-  "updatedAt": "2026-12-28",
-  "checkedAt": "2026-12-28",
+  "desc": "ヤリエのジェスパ ローリングスイベル805。小さなボディでタル型サルカンの2倍の強度をうたう小型サルカンで、40Lbは14号・黒です。",
+  "updatedAt": "2026-12-30",
+  "checkedAt": "2026-12-30",
   "jans": [
     "4511135020024"
   ],
@@ -16,8 +16,7 @@
   "needsReview": [
     "desc要確認",
     "ASIN未確認",
-    "JAN一部未確認",
-    "現行815との関係要確認"
+    "JAN一部未確認（40Lb以外）"
   ],
   "category": "fishing-hook-rig"
 }
