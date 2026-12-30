@@ -208,7 +208,19 @@
     } catch (e) { /* ignore */ }
     function handle(data) {
       if (!data || !data.articles) return;
-      render(container, pick(sig, data.articles, existing, Date.now()));
+      // 冒頭バナー (kyu-top-banner) のリンク先は末尾カードで重複表示しない
+      var bannerDone = function () {
+        render(container, pick(sig, data.articles, existing, Date.now()));
+      };
+      if (!window.fetch) { bannerDone(); return; }
+      fetch('https://tonpukusan.github.io/blog-parts/kyu-top-banner.json')
+        .then(function (r) { return r.json(); })
+        .then(function (b) {
+          var cur = location.href.split('?')[0].split('#')[0];
+          var entry = b && b.banners && b.banners[cur];
+          if (entry && entry.url) existing.push(entry.url.split('?')[0]);
+          bannerDone();
+        }).catch(bannerDone);
     }
     if (cached) {
       try { handle(JSON.parse(cached)); return; } catch (e) { /* refetch */ }
