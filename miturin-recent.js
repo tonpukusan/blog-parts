@@ -148,7 +148,10 @@
               ? '<span class="mh-thumb"><img data-asin="' + esc(i.asin) +
                 '" alt="" width="72" height="72" loading="lazy"></span>'
               : '<span class="mh-thumb mh-noimg">画像なし</span>';
-            var btn = i.asin
+            var btn = i.url
+              ? '<a class="mh-btn" href="' + esc(i.url) +
+                '" target="_blank" rel="nofollow noopener sponsored">Amazonで見る</a>'
+              : i.asin
               ? '<a class="mh-btn" href="' + esc(amazonUrl(i.asin)) +
                 '" target="_blank" rel="nofollow noopener sponsored">Amazonで見る</a>'
               : '<a class="mh-btn" href="' +
