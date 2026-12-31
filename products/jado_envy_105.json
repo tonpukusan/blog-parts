@@ -2,7 +2,7 @@
   "title": "邪道 エンヴィー105",
   "imgUrl": "",
   "imgWidth": 200,
-  "aUrl": "https://www.amazon.co.jp/s?k=4996578667324|4996578667348|4996578667362|4996578667386|4996578667553",
+  "aUrl": "https://www.amazon.co.jp/dp/B01J7C5AAG/",
   "yUrl": "https://shopping.yahoo.co.jp/search?jan=4996578667324,4996578667348,4996578667362,4996578667386,4996578667553",
   "rUrl": "https://search.rakuten.co.jp/search/mall/4996578667324+4996578667348+4996578667362+4996578667386+4996578667553/?st=O",
   "btnStyle": "__three",
@@ -19,11 +19,13 @@
   "status": "ai-draft",
   "needsReview": [
     "desc要確認",
-    "ASIN未確認",
     "JAN一部未確認"
   ],
   "category": "fishing-lure",
   "tags": [
     "シーバス"
+  ],
+  "asins": [
+    "B01J7C5AAG"
   ]
 }

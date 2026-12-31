@@ -2,7 +2,7 @@
   "title": "ダイワ スーパーマルチスティック MX",
   "imgUrl": "",
   "imgWidth": 200,
-  "aUrl": "https://www.amazon.co.jp/s?k=4550133655555|4550133655562|4550133655579|4550133655586|4550133655593|4550133655609",
+  "aUrl": "https://www.amazon.co.jp/dp/B0HTF5GDCC/",
   "yUrl": "https://shopping.yahoo.co.jp/search?jan=4550133655555,4550133655562,4550133655579,4550133655586,4550133655593,4550133655609",
   "rUrl": "https://search.rakuten.co.jp/search/mall/4550133655555+4550133655562+4550133655579+4550133655586+4550133655593+4550133655609/?st=O",
   "btnStyle": "__three",
@@ -19,12 +19,14 @@
   ],
   "status": "ai-draft",
   "needsReview": [
-    "desc要確認",
-    "ASIN未確認"
+    "desc要確認"
   ],
   "category": "fishing-rod",
   "tags": [
     "シーバス",
     "ライトゲーム"
+  ],
+  "asins": [
+    "B0HTF5GDCC"
   ]
 }

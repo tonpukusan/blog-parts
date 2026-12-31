@@ -2,7 +2,7 @@
   "title": "シマノ 27メタニウム",
   "imgUrl": "",
   "imgWidth": 200,
-  "aUrl": "https://www.amazon.co.jp/s?k=4969363048776|4969363048783|4969363048790|4969363048806|4969363048813|4969363048820",
+  "aUrl": "https://www.amazon.co.jp/dp/B0HTJBC873/",
   "yUrl": "https://shopping.yahoo.co.jp/search?jan=4969363048776,4969363048783,4969363048790,4969363048806,4969363048813,4969363048820",
   "rUrl": "https://search.rakuten.co.jp/search/mall/4969363048776+4969363048783+4969363048790+4969363048806+4969363048813+4969363048820/?st=O",
   "btnStyle": "__three",
@@ -20,11 +20,13 @@
   "status": "ai-draft",
   "needsReview": [
     "desc要確認",
-    "ASIN未確認",
     "分類要確認"
   ],
   "category": "fishing-reel",
   "tags": [
     "バス"
+  ],
+  "asins": [
+    "B0HTJBC873"
   ]
 }
