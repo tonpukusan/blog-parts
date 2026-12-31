@@ -37,9 +37,15 @@
       .then(r => r.json())
       .then(card => {
 
+        const badge = card.badge
+          ? `<div class="promo-card__badge">${card.badge}</div>`
+          : "";
+        if (card.badge) el.classList.add("promo-card--badge");
+
         const html = `
           <div class="promo-card-wrapper">
-            <a href="${convertCardUrl(card.url)}" class="promo-card__link" target="_blank" rel="noopener noreferrer">
+            ${badge}
+            <a href="${convertCardUrl(card.url)}" class="promo-card__link${card.badge ? " promo-card__link--disabled" : ""}" target="_blank" rel="noopener noreferrer"${card.badge ? ' aria-disabled="true" tabindex="-1"' : ""}>
 
               <div class="promo-card__thumbnail"
                    style="background-image:url('${card.thumbnail}');">
