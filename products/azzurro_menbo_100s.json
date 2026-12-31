@@ -2,7 +2,7 @@
   "title": "アズーロ メンボー100S",
   "imgUrl": "",
   "imgWidth": 200,
-  "aUrl": "https://www.amazon.co.jp/s?k=4549106086717|4549106089305",
+  "aUrl": "https://www.amazon.co.jp/dp/B0GQF7L7QS/",
   "yUrl": "https://shopping.yahoo.co.jp/search?jan=4549106086717,4549106089305",
   "rUrl": "https://search.rakuten.co.jp/search/mall/4549106086717+4549106089305/?st=O",
   "btnStyle": "__three",
@@ -16,11 +16,13 @@
   "status": "ai-draft",
   "needsReview": [
     "desc要確認",
-    "ASIN未確認",
     "JAN一部未確認"
   ],
   "category": "fishing-lure",
   "tags": [
     "シーバス"
+  ],
+  "asins": [
+    "B0GQF7L7QS"
   ]
 }

@@ -2,7 +2,7 @@
   "title": "ヤマガブランクス ブルーカレント 610Plug Quickness TZ/NANO",
   "imgUrl": "",
   "imgWidth": 200,
-  "aUrl": "https://www.amazon.co.jp/s?k=4571584100111",
+  "aUrl": "https://www.amazon.co.jp/dp/B09SGV3DDQ/",
   "yUrl": "https://shopping.yahoo.co.jp/search?jan=4571584100111",
   "rUrl": "https://search.rakuten.co.jp/search/mall/4571584100111/?st=O",
   "btnStyle": "__three",
@@ -14,11 +14,13 @@
   ],
   "status": "ai-draft",
   "needsReview": [
-    "desc要確認",
-    "ASIN未確認"
+    "desc要確認"
   ],
   "category": "fishing-rod",
   "tags": [
     "ライトゲーム"
+  ],
+  "asins": [
+    "B09SGV3DDQ"
   ]
 }

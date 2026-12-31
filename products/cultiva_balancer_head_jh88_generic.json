@@ -2,7 +2,7 @@
   "title": "オーナー カルティバ バランサーヘッド JH-88",
   "imgUrl": "",
   "imgWidth": 200,
-  "aUrl": "https://www.amazon.co.jp/s?k=4953873210815|4953873210822|4953873210839|4953873210846|4953873210853",
+  "aUrl": "https://www.amazon.co.jp/dp/B003LFHW8O/",
   "yUrl": "https://shopping.yahoo.co.jp/search?jan=4953873210815,4953873210822,4953873210839,4953873210846,4953873210853",
   "rUrl": "https://search.rakuten.co.jp/search/mall/4953873210815+4953873210822+4953873210839+4953873210846+4953873210853/?st=O",
   "btnStyle": "__three",
@@ -18,8 +18,7 @@
   ],
   "status": "ai-draft",
   "needsReview": [
-    "desc要確認",
-    "ASIN未確認"
+    "desc要確認"
   ],
   "category": "fishing-hook-rig",
   "tags": [
@@ -27,5 +26,8 @@
     "フロートリグ",
     "アジング",
     "メバリング"
+  ],
+  "asins": [
+    "B003LFHW8O"
   ]
 }
