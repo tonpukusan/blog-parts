@@ -119,17 +119,77 @@ function insKattene(title, imgUrl, imgWidth, aUrl, yUrl, rUrl, btnStyle, desc) {
 // ===============================
 const KATTENE_IMAGE_API = "https://ton3img.tonpukusan.workers.dev/image";
 
+// Yahoo! APIのレート制限（1秒1クエリ共有）を守るため、
+// Yahoo!画像取得はページ内で直列化し、間隔を空ける。
+let katteneYahooQueue = Promise.resolve();
+function katteneFetchYahooImage(jan) {
+  const run = async () => {
+    try {
+      const res = await fetch(`${KATTENE_IMAGE_API}?jan=${jan}`);
+      if (!res.ok) return "";
+      const body = await res.json();
+      return body && typeof body.imageUrl === "string" ? body.imageUrl : "";
+    } catch {
+      return "";
+    }
+  };
+  const result = katteneYahooQueue.then(run, run);
+  katteneYahooQueue = result.then(
+    () => new Promise((r) => setTimeout(r, 1100)),
+    () => new Promise((r) => setTimeout(r, 1100))
+  );
+  return result;
+}
+
+function katteneFirstJan(data) {
+  if (Array.isArray(data.jans)) {
+    const jan = String(data.jans[0] || "");
+    if (/^\d{12,13}$/.test(jan)) return jan;
+  }
+  const match = String(data.yUrl || "").match(/[?&]jan=([0-9]{12,13})/);
+  return match ? match[1] : "";
+}
+
+// Yahoo! API取得画像を表示したカードにはクレジットを表示する
+// （Yahoo!デベロッパーネットワーク クレジット表示ガイドライン）。
+function katteneAddYahooCredit(el) {
+  if (el.querySelector(".kattene__yahoo-credit")) return;
+  const credit = document.createElement("div");
+  credit.className = "kattene__yahoo-credit";
+  credit.style.cssText = "font-size:10px;color:#888;text-align:right;margin-top:2px;";
+  const a = document.createElement("a");
+  a.href = "https://developer.yahoo.co.jp/sitemap/";
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = "Webサービス by Yahoo! JAPAN";
+  credit.appendChild(a);
+  el.appendChild(credit);
+}
+
 async function katteneApplyApiImage(el, data, mainUrl) {
   const asin = Array.isArray(data.asins) ? String(data.asins[0] || "").toUpperCase() : "";
-  if (!/^[A-Z0-9]{10}$/.test(asin)) return;
   let imageUrl = "";
-  try {
-    const res = await fetch(`${KATTENE_IMAGE_API}?asin=${asin}`);
-    if (!res.ok) return;
-    const body = await res.json();
-    imageUrl = body && typeof body.imageUrl === "string" ? body.imageUrl : "";
-  } catch {
-    return; // フォールバック: 既存表示のまま
+  let source = "";
+  if (/^[A-Z0-9]{10}$/.test(asin)) {
+    try {
+      const res = await fetch(`${KATTENE_IMAGE_API}?asin=${asin}`);
+      if (res.ok) {
+        const body = await res.json();
+        imageUrl = body && typeof body.imageUrl === "string" ? body.imageUrl : "";
+        if (imageUrl) source = "amazon";
+      }
+    } catch {
+      imageUrl = "";
+    }
+  }
+  // Amazon画像が取れず、JSONのimgUrlも無い場合だけYahoo!画像へフォールバック
+  // （imgUrlがあるカードは従来表示のまま。無駄なAPI呼び出しをしない）
+  if (!isUsableHttpUrl(imageUrl) && !isUsableHttpUrl(data.imgUrl)) {
+    const jan = katteneFirstJan(data);
+    if (jan) {
+      imageUrl = await katteneFetchYahooImage(jan);
+      if (imageUrl) source = "yahoo";
+    }
   }
   if (!isUsableHttpUrl(imageUrl)) return;
 
@@ -160,6 +220,7 @@ async function katteneApplyApiImage(el, data, mainUrl) {
   } else {
     holder.appendChild(img);
   }
+  if (source === "yahoo") katteneAddYahooCredit(el);
 }
 
 
