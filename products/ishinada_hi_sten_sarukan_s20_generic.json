@@ -1,30 +1,20 @@
 {
   "title": "イシナダ釣工業 HIステンサルカン S-20",
-  "imgUrl": "",
+  "imgUrl": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41GLzGMxfDL._AC_.jpg",
   "imgWidth": 200,
-  "aUrl": "https://www.amazon.co.jp/s?k=4944876404912|4944876404936|4944876404943|4944876404950|4944876404967|4944876404974|4944876404981|4944876405049|4944876405056",
-  "yUrl": "https://shopping.yahoo.co.jp/search?jan=4944876404912,4944876404936,4944876404943,4944876404950,4944876404967,4944876404974,4944876404981,4944876405049,4944876405056",
-  "rUrl": "https://search.rakuten.co.jp/search/mall/4944876404912+4944876404936+4944876404943+4944876404950+4944876404967+4944876404974+4944876404981+4944876405049+4944876405056/?st=O",
+  "aUrl": "https://www.amazon.co.jp/dp/B08KSXDZ53/",
+  "yUrl": "https://shopping.yahoo.co.jp/search?jan=4944876405001",
+  "rUrl": "https://search.rakuten.co.jp/search/mall/4944876405001/",
   "btnStyle": "__three",
   "desc": "環部にステンレスを採用した高強度サルカン。#10で自重0.07g・強度19kgと、小型ながら強度を確保しやすいのが特徴です。",
-  "updatedAt": "2026-12-30",
-  "checkedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
+  "checkedAt": "2026-12-31",
   "jans": [
-    "4944876404912",
-    "4944876404936",
-    "4944876404943",
-    "4944876404950",
-    "4944876404967",
-    "4944876404974",
-    "4944876404981",
-    "4944876405049",
-    "4944876405056"
+    "4944876405001"
   ],
   "status": "ai-draft",
-  "needsReview": [
-    "desc要確認",
-    "ASIN未確認",
-    "JAN一部未確認（#10等）"
-  ],
-  "category": "fishing-hook-rig"
+  "category": "fishing-hook-rig",
+  "asins": [
+    "B08KSXDZ53"
+  ]
 }
