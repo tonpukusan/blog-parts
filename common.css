@@ -435,25 +435,25 @@ body {
   border: 1px solid #ccc;
   border-radius: 6px;
   background: #fff;
-  padding: 16px;
+  padding: 10px;
   max-width: 600px;
   margin: auto;
-  /* CLS: JS実行前から場所を確保する（旧JS予約170px+padding/border相当） */
+  /* CLS: JS実行前から場所を確保する（低背デザインの実高さに合わせた予約値） */
   box-sizing: border-box;
-  min-height: 204px;
+  min-height: 124px;
 }
 
 .promo-card__link {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
   color: inherit;
   align-items: flex-start;
 }
 
 .promo-card__thumbnail {
-  width: 100px;
-  height: 75px;
+  width: 84px;
+  height: 63px;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -463,24 +463,34 @@ body {
 
 .promo-card__content {
   flex: 1;
+  min-width: 0;
 }
 
 .promo-card__title {
   font-size: 14px;
   font-weight: bold;
-  margin-bottom: 4px;
+  line-height: 1.35;
+  margin-bottom: 3px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .promo-card__description {
-  font-size: 16px;
+  font-size: 13px;
   color: #333;
-  line-height: 1.5;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .promo-card__extra {
   display: flex;
   align-items: center;
-  margin-top: 8px;
+  margin-top: 5px;
   font-size: 0.85em;
   color: #555;
 }
@@ -494,22 +504,8 @@ body {
 /* モバイル最適化 */
 @media (max-width: 600px) {
   .promo-card__thumbnail {
-    width: 80px;
-    height: 60px;
-  }
-
-  .promo-card__description {
-    font-size: 14px;
-  }
-}
-
-/* デスクトップではカード幅が広がり説明文の行数が減るため、
-   モバイル想定の予約値204pxだと下部に白い空白が残る。
-   実高さ推定（説明文2〜3行で約128〜152px）に合わせ、
-   デスクトップ時のみ予約値を下げる。モバイル側は不変。 */
-@media screen and (min-width: 901px) {
-  .promo-card {
-    min-height: 160px;
+    width: 72px;
+    height: 54px;
   }
 }
 
