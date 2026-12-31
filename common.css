@@ -559,3 +559,26 @@ body {
     font-size: 1.7rem;
   }
 }
+
+/* 公開予定オーバーレイ（カードJSONに badge がある場合） */
+.promo-card--badge .promo-card-wrapper {
+  position: relative;
+}
+.promo-card__badge {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(128, 128, 128, 0.55);
+  color: #d40000;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.promo-card__link--disabled {
+  pointer-events: none;
+}
