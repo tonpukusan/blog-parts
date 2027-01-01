@@ -242,7 +242,7 @@ async function katteneApplyApiImage(el, data, mainUrl) {
 // ===============================
 //  単一JANパーツの最安値表示
 //  jansが1件だけ（またはyUrlのjan=が1件だけ）のカードに限り、
-//  Yahoo! JAN一致出品とAmazon現在価格の最安を表示する。
+//  Yahoo! JAN一致出品とAmazon現在価格の最安を表示する（楽天は含まない）。
 //  複数JANのジェネリックは番手違いの価格が混ざるため対象外（従来表示）。
 // ===============================
 const KATTENE_LOWEST_API = "https://ton3img.tonpukusan.workers.dev/lowest";
@@ -297,7 +297,7 @@ function katteneApplyLowest(el, data) {
         const when = new Date(body.fetchedAt || Date.now());
         const stamp = `${when.getMonth() + 1}/${when.getDate()} ${when.getHours()}:${String(when.getMinutes()).padStart(2, "0")}`;
         row.textContent =
-          `最安 ${Number(lowest.amount).toLocaleString("ja-JP")}円` +
+          `Yahoo!/Amazon最安 ${Number(lowest.amount).toLocaleString("ja-JP")}円` +
           `（${mallName}・${stamp}時点）`;
         const note = document.createElement("span");
         note.className = "kattene__lowest-note";
