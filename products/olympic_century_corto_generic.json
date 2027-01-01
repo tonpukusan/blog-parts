@@ -1,0 +1,23 @@
+{
+  "title": "オリムピック センチュリー・コルト",
+  "imgUrl": "",
+  "imgWidth": 200,
+  "aUrl": "https://www.amazon.co.jp/s?k=%E3%82%AA%E3%83%AA%E3%83%A0%E3%83%94%E3%83%83%E3%82%AF%20%E3%82%BB%E3%83%B3%E3%83%81%E3%83%A5%E3%83%AA%E3%83%BC%E3%82%B3%E3%83%AB%E3%83%88",
+  "yUrl": "https://shopping.yahoo.co.jp/search?p=%E3%82%AA%E3%83%AA%E3%83%A0%E3%83%94%E3%83%83%E3%82%AF%20%E3%82%BB%E3%83%B3%E3%83%81%E3%83%A5%E3%83%AA%E3%83%BC%E3%82%B3%E3%83%AB%E3%83%88",
+  "rUrl": "https://search.rakuten.co.jp/search/mall/%E3%82%AA%E3%83%AA%E3%83%A0%E3%83%94%E3%83%83%E3%82%AF%20%E3%82%BB%E3%83%B3%E3%83%81%E3%83%A5%E3%83%AA%E3%83%BC%E3%82%B3%E3%83%AB%E3%83%88/",
+  "btnStyle": "__three",
+  "desc": "オリムピックの新ブランド「センチュリー」のアジングロッド、センチュリー・コルト（Century CORTO）。GCORCS-592UL-HS+／612L-HS+の全2機種で、本体価格160,000円（税抜）、2027年秋以降発売予定です。製品情報をもとに、各ボタンは現時点で既に予約受注を開始している店舗を検索するため、予約枠の売り切れ、未開始などで検索結果が出ない場合もあります。",
+  "updatedAt": "2027-01-01",
+  "checkedAt": "2027-01-01",
+  "status": "ai-draft",
+  "needsReview": [
+    "desc要確認",
+    "JAN未公表",
+    "ASIN未確認"
+  ],
+  "category": "fishing-rod",
+  "tags": [
+    "アジング",
+    "ライトゲーム"
+  ]
+}
