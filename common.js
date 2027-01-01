@@ -41,6 +41,18 @@ function ensureKatteneStyle() {
       border-radius: 6px;
     }
     a.kattene__noimg { text-decoration: none; }
+    .kattene__lowest {
+      min-height: 1.4em;
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #c00;
+    }
+    .kattene__lowest .kattene__lowest-note {
+      font-size: 10px;
+      font-weight: normal;
+      color: #888;
+    }
   `;
   document.head.appendChild(style);
 }
@@ -120,10 +132,19 @@ function insKattene(title, imgUrl, imgWidth, aUrl, yUrl, rUrl, btnStyle, desc) {
 const KATTENE_IMAGE_API = "https://ton3img.tonpukusan.workers.dev/image";
 
 // Yahoo! APIのレート制限（1秒1クエリ共有）を守るため、
-// Yahoo!画像取得はページ内で直列化し、間隔を空ける。
+// Yahoo! APIを使う取得（画像・最安値）はページ内で直列化し、間隔を空ける。
 let katteneYahooQueue = Promise.resolve();
+function katteneYahooQueued(run) {
+  const result = katteneYahooQueue.then(run, run);
+  katteneYahooQueue = result.then(
+    () => new Promise((r) => setTimeout(r, 1100)),
+    () => new Promise((r) => setTimeout(r, 1100))
+  );
+  return result;
+}
+
 function katteneFetchYahooImage(jan) {
-  const run = async () => {
+  return katteneYahooQueued(async () => {
     try {
       const res = await fetch(`${KATTENE_IMAGE_API}?jan=${jan}`);
       if (!res.ok) return "";
@@ -132,13 +153,7 @@ function katteneFetchYahooImage(jan) {
     } catch {
       return "";
     }
-  };
-  const result = katteneYahooQueue.then(run, run);
-  katteneYahooQueue = result.then(
-    () => new Promise((r) => setTimeout(r, 1100)),
-    () => new Promise((r) => setTimeout(r, 1100))
-  );
-  return result;
+  });
 }
 
 function katteneFirstJan(data) {
@@ -223,6 +238,97 @@ async function katteneApplyApiImage(el, data, mainUrl) {
   if (source === "yahoo") katteneAddYahooCredit(el);
 }
 
+
+// ===============================
+//  単一JANパーツの最安値表示
+//  jansが1件だけ（またはyUrlのjan=が1件だけ）のカードに限り、
+//  Yahoo! JAN一致出品とAmazon現在価格の最安を表示する（楽天は含まない）。
+//  複数JANのジェネリックは番手違いの価格が混ざるため対象外（従来表示）。
+// ===============================
+const KATTENE_LOWEST_API = "https://ton3img.tonpukusan.workers.dev/lowest";
+
+function katteneSingleJan(data) {
+  if (Array.isArray(data.jans) && data.jans.length) {
+    if (data.jans.length !== 1) return "";
+    const jan = String(data.jans[0] || "");
+    return /^\d{12,13}$/.test(jan) ? jan : "";
+  }
+  const match = String(data.yUrl || "").match(/[?&]jan=([0-9]{12,13})(?![0-9,])/);
+  return match ? match[1] : "";
+}
+
+function katteneApplyLowest(el, data) {
+  const jan = katteneSingleJan(data);
+  if (!jan) return;
+  ensureKatteneStyle();
+  // レイアウトシフト対策: 取得前から1行分の領域を予約する
+  const row = document.createElement("div");
+  row.className = "kattene__lowest";
+  const btns = el.querySelector(".kattene__btns");
+  if (btns) {
+    btns.before(row);
+  } else {
+    el.appendChild(row);
+  }
+
+  const load = () => {
+    // ASINが複数ある場合は番手特定ができないためAmazon分は付けない
+    const asins = Array.isArray(data.asins) ? data.asins : [];
+    const asin =
+      asins.length === 1 && /^[A-Z0-9]{10}$/.test(String(asins[0]).toUpperCase())
+        ? String(asins[0]).toUpperCase()
+        : "";
+    katteneYahooQueued(async () => {
+      try {
+        const res = await fetch(
+          `${KATTENE_LOWEST_API}?jan=${jan}${asin ? `&asin=${asin}` : ""}`
+        );
+        if (!res.ok) throw new Error("lowest fetch failed");
+        const body = await res.json();
+        const lowest = body && body.lowest;
+        if (!lowest || !(Number(lowest.amount) > 0)) throw new Error("no lowest");
+        const mallName =
+          lowest.mall === "yahoo"
+            ? "Yahoo!ショッピング"
+            : lowest.mall === "amazon"
+              ? "Amazon"
+              : "";
+        if (!mallName) throw new Error("unknown mall");
+        const when = new Date(body.fetchedAt || Date.now());
+        const stamp = `${when.getMonth() + 1}/${when.getDate()} ${when.getHours()}:${String(when.getMinutes()).padStart(2, "0")}`;
+        row.textContent =
+          `Yahoo!/Amazon最安 ${Number(lowest.amount).toLocaleString("ja-JP")}円` +
+          `（${mallName}・${stamp}時点）`;
+        const note = document.createElement("span");
+        note.className = "kattene__lowest-note";
+        note.textContent = " 送料・ポイント除く。価格は変動します";
+        row.appendChild(note);
+        // Yahoo! APIの情報を表示したカードにはクレジット（既存と重複しない）
+        if ((body.malls || []).some((m) => m && m.mall === "yahoo")) {
+          katteneAddYahooCredit(el);
+        }
+      } catch {
+        row.remove(); // 取得失敗時は行を出さず従来表示
+      }
+    });
+  };
+
+  // 画面に近づいたカードだけ取得する（記事内の全カード一斉取得を避ける）
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          observer.disconnect();
+          load();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    observer.observe(el);
+  } else {
+    load();
+  }
+}
 
 // 旧ファイル名 -> 新ファイル名 の対応表（blog-parts/aliases.json）で読み替える。
 // 通常時（200）は呼ばれないため追加リクエストは発生しない。
@@ -341,6 +447,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ASINがあればAPI画像へ差し替えを試みる（失敗時は現表示のまま）
     katteneApplyApiImage(el, data, amazonUrl || yahooUrl || rakutenUrl || "");
+
+    // 単一JANパーツだけ最安値を表示する（ジェネリックは従来表示）
+    katteneApplyLowest(el, data);
   });
 });
 
