@@ -15,6 +15,7 @@ import json
 import re
 import sys
 import unicodedata
+from datetime import date, timedelta
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -44,9 +45,19 @@ IMAGE_EXT_RE = re.compile(r"\.(?:jpe?g|png|gif|webp|bmp|svg)(?:[?#].*)?$", re.I)
 # アフィリエイト変換済みURLの痕跡（source URL のみを保存する規約違反）
 AFFILIATE_RE = re.compile(
     r"(?:[?&]tag=|a8mat|vc_url|hb\.afl\.rakuten\.co\.jp"
-    r"|ck\.jp\.ap\.valuecommerce\.com|af\.moshimo\.com|px\.a8\.net)",
+    r"|ck\.jp\.ap\.valuecommerce\.com|af\.moshimo\.com|px\.a8\.net"
+    # ショートリンクは生URL欄（aUrl/yUrl/rUrl）に入れてはいけない
+    # （専用フィールド aShortUrl 等に保管する。2027-01-02 設計決定7）
+    r"|https?://(?:link\.amazon|a\.r10\.to|yahoo\.jp)/)",
     re.I,
 )
+# ショートリンク拡張（2027-01-02）: モール別 (URLキー, 発行日キー, 照合キー, 許可ホスト)
+SHORTLINK_FIELDS = (
+    ("aShortUrl", "aShortIssuedAt", "aShortSourceAsin", "link.amazon"),
+    ("rShortUrl", "rShortIssuedAt", "rShortSourceUrl", "a.r10.to"),
+    ("yShortUrl", "yShortIssuedAt", "yShortSourceUrl", "yahoo.jp"),
+)
+DATE_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
 ASIN_RE = re.compile(r"^[A-Z0-9]{10}$")
 JAN_RE = re.compile(r"^\d{13}$")
 
@@ -199,12 +210,66 @@ def validate_product(path, data, report):
         if img_url.strip().lower() in INVALID_URL_VALUES or not is_valid_http_url(img_url):
             report.error("imgUrl", f"{name}: imgUrl が有効なhttp(s) URLではない: {img_url!r}")
 
+    validate_shortlinks(name, data, report)
+
+
+
+def validate_shortlinks(name, data, report):
+    """ショートリンク任意フィールドの検証（2027-01-02 設計）。"""
+    today = date.today()
+    for url_key, issued_key, source_key, host in SHORTLINK_FIELDS:
+        value = data.get(url_key)
+        issued = data.get(issued_key)
+        source = data.get(source_key)
+        has_url = isinstance(value, str) and bool(value.strip())
+        if value is not None and not has_url:
+            report.error("shortlink", f"{name}: {url_key} が空/文字列ではない: {value!r}（空ならキー自体を省略）")
+            continue
+        if not has_url:
+            if issued is not None or source is not None:
+                report.warn("shortlink", f"{name}: {url_key} が無いのに {issued_key}/{source_key} が残っている")
+            continue
+        v = value.strip()
+        if not re.match(rf"^https://{re.escape(host)}/[^\s/]+/?$", v):
+            report.error("shortlink", f"{name}: {url_key} は https://{host}/ 形式のみ許容: {v}")
+        # 発行日: 必須・YYYY-MM-DD・未来日付エラー
+        issued_date = None
+        if not isinstance(issued, str) or not DATE_RE.match(issued.strip()):
+            report.error("shortlink", f"{name}: {url_key} がある場合は {issued_key}（YYYY-MM-DD）が必須: {issued!r}")
+        else:
+            try:
+                y, m, d = (int(x) for x in DATE_RE.match(issued.strip()).groups())
+                issued_date = date(y, m, d)
+            except ValueError:
+                report.error("shortlink", f"{name}: {issued_key} が実在しない日付: {issued!r}")
+            else:
+                if issued_date > today:
+                    report.error("shortlink", f"{name}: {issued_key} が未来日付: {issued}")
+        # 照合用: 必須
+        if not isinstance(source, str) or not source.strip():
+            report.error("shortlink", f"{name}: {url_key} がある場合は {source_key}（発行時点の控え）が必須")
+        elif url_key == "aShortUrl":
+            asins = data.get("asins") or []
+            if source.strip() not in asins:
+                report.warn("shortlink-stale",
+                            f"{name}: aShortSourceAsin {source.strip()} が現在の asins に無い（要再確認）")
+        # 楽天: 発行後10年でアフィリエイト機能を失う
+        if url_key == "rShortUrl" and issued_date is not None:
+            try:
+                expiry = issued_date.replace(year=issued_date.year + 10)
+            except ValueError:  # 2/29発行
+                expiry = issued_date.replace(year=issued_date.year + 10, day=28)
+            if today > expiry:
+                report.warn("shortlink-expired", f"{name}: rShortUrl は発行から10年超（期限 {expiry}、成果対象外）")
+            elif expiry - today < timedelta(days=365):
+                report.warn("shortlink-expiring", f"{name}: rShortUrl の10年期限が1年未満（期限 {expiry}）")
 
 def validate_duplicates(products, report):
     jan_files = defaultdict(list)
     asin_files = defaultdict(list)
     title_files = defaultdict(list)
     filename_files = defaultdict(list)
+    shortlink_files = defaultdict(list)
 
     for name, data in products.items():
         if isinstance(data, dict):
@@ -214,6 +279,10 @@ def validate_duplicates(products, report):
             for asin in data.get("asins") or []:
                 if isinstance(asin, str):
                     asin_files[asin].append(name)
+            for url_key, _, _, _ in SHORTLINK_FIELDS:
+                v = data.get(url_key)
+                if isinstance(v, str) and v.strip():
+                    shortlink_files[v.strip()].append(name)
             title = data.get("title")
             if isinstance(title, str) and title.strip():
                 title_files[normalize_title(title)].append(name)
@@ -228,6 +297,9 @@ def validate_duplicates(products, report):
     for norm, files in sorted(title_files.items()):
         if len(files) > 1:
             report.warn("dup-title", f"タイトル正規化一致（重複候補）: {', '.join(sorted(files))}")
+    for link, files in sorted(shortlink_files.items()):
+        if len(files) > 1:
+            report.warn("dup-shortlink", f"ショートリンク {link} が複数ファイルに存在（貼り間違い候補）: {', '.join(sorted(files))}")
     for norm, files in sorted(filename_files.items()):
         if len(files) > 1:
             report.warn("dup-filename", f"ファイル名正規化一致（重複候補）: {', '.join(sorted(files))}")
