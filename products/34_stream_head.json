@@ -2,13 +2,13 @@
   "title": "34 ストリームヘッド",
   "imgUrl": "https://m.media-amazon.com/images/I/41xjdvich8L._AC_.jpg",
   "imgWidth": 200,
-  "aUrl": "https://www.amazon.co.jp/s?k=34+%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%98%E3%83%83%E3%83%89&i=sporting&rh=n%3A14315521%2Cn%3A87780051%2Cp_89%3A34",
-  "yUrl": "",
-  "rUrl": "",
-  "btnStyle": "__one",
+  "aUrl": "https://www.amazon.co.jp/dp/B07QBJD5P4",
+  "yUrl": "https://shopping.yahoo.co.jp/search?jan=4562337302081,4562337302098,4562337302104,4562337302111,4562337302128,4589579010307,4589579010314",
+  "rUrl": "https://search.rakuten.co.jp/search/mall/4562337302081+4562337302098+4562337302104+4562337302111+4562337302128+4589579010307+4589579010314/?st=O",
+  "btnStyle": "__three",
   "desc": "潮を感じる独自形状のジグヘッド！吸い込み易く、吐き出しにくい！オリジナルショートオープンゲイブ。",
-  "updatedAt": "2026-12-12",
-  "checkedAt": "2026-12-12",
+  "updatedAt": "2027-01-03",
+  "checkedAt": "2027-01-03",
   "jans": [
     "4562337302081",
     "4562337302098",
@@ -18,7 +18,11 @@
     "4589579010307",
     "4589579010314"
   ],
-  "asins": ["B07QBJD5P4"],
+  "asins": [
+    "B07QBJD5P4"
+  ],
   "category": "fishing-hook-rig",
-  "tags": ["アジング"]
+  "tags": [
+    "アジング"
+  ]
 }
