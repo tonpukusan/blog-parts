@@ -435,9 +435,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // -----------------------------
     data.imgWidth = parseInt(data.imgWidth, 10) || 200;
 
-    const amazonUrl = data.aUrl
-      ? generateAmazonAffiliateLink(data.aUrl, "yusatosh-22")
-      : "";
+    const amazonUrl = katteneAmazonUrl(data);
     const yahooUrl = isUsableHttpUrl(data.yUrl) ? data.yUrl.trim() : "";
     const rakutenUrl = isUsableHttpUrl(data.rUrl)
       ? generateRakutenAffiliateUrl(data.rUrl.trim())
@@ -475,6 +473,26 @@ document.addEventListener("DOMContentLoaded", () => {
     katteneApplyLowest(el, data);
   });
 });
+
+// ===============================
+//  AmazonボタンURL決定（ショートリンク拡張 2027-01-02）
+//  モバイル判定（pointer:coarse かつ幅820px以下）かつ
+//  aShortUrl が https://link.amazon/ 形式のときだけショートリンクを使う
+//  （ディープリンクでAmazonアプリへ直接遷移させるため）。
+//  それ以外は従来通り生URLからフルリンクを生成する。
+//  楽天・Yahoo!のショートリンクは保管のみで表示には使わない。
+// ===============================
+function katteneAmazonUrl(data) {
+  const short = typeof data.aShortUrl === "string" ? data.aShortUrl.trim() : "";
+  const isMobile = typeof window !== "undefined"
+    && typeof window.matchMedia === "function"
+    && window.matchMedia("(pointer: coarse)").matches
+    && window.innerWidth <= 820;
+  if (isMobile && /^https:\/\/link\.amazon\/[A-Za-z0-9]+\/?$/.test(short)) {
+    return short;
+  }
+  return data.aUrl ? generateAmazonAffiliateLink(data.aUrl, "yusatosh-22") : "";
+}
 
 // ===============================
 //  楽天アフィリエイトリンク生成
