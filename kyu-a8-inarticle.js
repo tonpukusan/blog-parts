@@ -79,8 +79,63 @@
     return positions;
   }
 
+
+  /**
+   * 旧記事は本文が <p> ではなく <br><br> 区切りのものが多いため、
+   * DOM走査で得た項目列を「段落」ブロック列へ変換する。
+   * items: [{kind:'text', len, hasImg, node} | {kind:'br', node}
+   *         | {kind:'block', type:'p'|'h'|'img'|'table', node}]
+   * 戻り値: {blocks:[{type}], nodes:[挿入アンカー要素]}
+   * 連続する <br> 2つ以上で段落境界。画像主体の段落は img 扱い。
+   */
+  function segmentItems(items) {
+    var blocks = [];
+    var nodes = [];
+    var segLen = 0;
+    var segImg = false;
+    var segNode = null;
+    var brRun = 0;
+    var lastBr = null;
+
+    function flush(anchor) {
+      if (segLen >= 10) {
+        blocks.push({ type: 'p' });
+        nodes.push(anchor || segNode);
+      } else if (segImg) {
+        blocks.push({ type: 'img' });
+        nodes.push(anchor || segNode);
+      }
+      segLen = 0;
+      segImg = false;
+      segNode = null;
+    }
+
+    items.forEach(function (it) {
+      if (it.kind === 'br') {
+        brRun++;
+        lastBr = it.node;
+        if (brRun === 2) flush(lastBr);
+        return;
+      }
+      if (it.kind === 'block') {
+        flush(null);
+        blocks.push({ type: it.type });
+        nodes.push(it.node);
+        brRun = 0;
+        return;
+      }
+      // text / inline
+      if (it.len > 0 || it.hasImg) brRun = 0;
+      segLen += it.len;
+      if (it.hasImg) segImg = true;
+      if (it.node) segNode = it.node;
+    });
+    flush(null);
+    return { blocks: blocks, nodes: nodes };
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { choosePositions: choosePositions, PROGRAMS: PROGRAMS };
+    module.exports = { choosePositions: choosePositions, segmentItems: segmentItems, PROGRAMS: PROGRAMS };
     return;
   }
 
@@ -109,23 +164,52 @@
     if (!root || !gate) return;
     if (root.querySelector('.kyu-a8-slot')) return; // 二重実行防止
 
-    // 本文ブロックを収集（商品カード以降の記事末尾ブロックは対象外）
-    var els = root.querySelectorAll('p, h2, h3, img, table');
-    var blocks = [];
-    var nodes = [];
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i];
-      if (gate.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) break;
-      if (el.closest('#kyu-product-card, .miturin-recent, .promo-card')) continue;
-      var tag = el.tagName.toLowerCase();
-      var type = tag === 'p' ? 'p' : (tag === 'h2' || tag === 'h3') ? 'h'
-        : tag === 'img' ? 'img' : 'table';
-      if (type === 'p' && !el.textContent.trim()) continue;
-      // 画像だけの段落は画像ブロックとして扱い、その直後を避ける
-      if (type === 'p' && el.querySelector('img') && !el.textContent.trim()) type = 'img';
-      blocks.push({ type: type });
-      nodes.push(el);
+    // 本文ブロックを収集（商品カード以降の記事末尾ブロックは対象外）。
+    // 旧記事は <p> でなく <br><br> 区切りが多いので、DOMを走査して
+    // 項目列にし、segmentItems で段落ブロックへ変換する。
+    var items = [];
+    var stopped = false;
+    function walk(node) {
+      var children = node.childNodes;
+      for (var i = 0; i < children.length && !stopped; i++) {
+        var el = children[i];
+        if (el === gate) { stopped = true; return; }
+        if (el.nodeType === 3) {
+          items.push({ kind: 'text', len: el.textContent.trim().length, node: null });
+          continue;
+        }
+        if (el.nodeType !== 1) continue;
+        var tag = el.tagName.toLowerCase();
+        if (tag === 'br') {
+          items.push({ kind: 'br', node: el });
+        } else if (tag === 'h2' || tag === 'h3') {
+          items.push({ kind: 'block', type: 'h', node: el });
+        } else if (tag === 'table') {
+          items.push({ kind: 'block', type: 'table', node: el });
+        } else if (tag === 'p') {
+          var pText = el.textContent.trim().length;
+          if (pText >= 10) items.push({ kind: 'block', type: 'p', node: el });
+          else if (el.querySelector('img')) items.push({ kind: 'block', type: 'img', node: el });
+        } else if (tag === 'div' || tag === 'blockquote' || tag === 'ul' || tag === 'ol' || tag === 'section') {
+          if (el.classList && (el.classList.contains('miturin-recent') ||
+              el.classList.contains('promo-card'))) continue;
+          walk(el);
+          items.push({ kind: 'br', node: el });
+          items.push({ kind: 'br', node: el });
+        } else {
+          items.push({
+            kind: 'text',
+            len: el.textContent.trim().length,
+            hasImg: tag === 'img' || !!el.querySelector('img'),
+            node: el
+          });
+        }
+      }
     }
+    walk(root);
+    var segmented = segmentItems(items);
+    var blocks = segmented.blocks;
+    var nodes = segmented.nodes;
 
     var positions = choosePositions(blocks);
     if (!positions.length) return;
