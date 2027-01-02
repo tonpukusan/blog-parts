@@ -1,6 +1,11 @@
 // miturin-recent: 密林お買い得情報ページ「直近の偵察内容」セクション描画
 // データは miturin-recent.json（Threadsの #密林偵察 #楽天偵察 #Yahoo偵察 から生成、過去7日分保持）。
 // 表示は最新投稿日から遡って5日分。初期20件＋「残りを表示する」。
+// マウント要素の data 属性で表示を切り替えられる（属性なし＝従来のハブ表示）:
+//   data-initial="15"   初期表示件数（既定20）
+//   data-extras="off"   画像・価格の取得とサムネイル列・価格行を出さない
+//   data-order="mall-mix" 初期表示に楽天最新2件・Yahoo!最新3件を確保する
+//   data-pr="1"         見出しにPRバッジを付け、注意書きを差し替える
 // 画像・現在価格は ton3img Worker（Creators API）から表示時に取得する。
 // 過去価格との比較はしない（価格追跡機能にしないため）。
 (function () {
@@ -37,6 +42,41 @@
   function mallOf(item) {
     // mall が無い旧項目はAmazon扱い（後方互換）
     return MALLS[item.mall] ? item.mall : "amazon";
+  }
+  function configOf(host) {
+    var initial = parseInt(host.getAttribute("data-initial"), 10);
+    return {
+      initial: initial > 0 ? initial : INITIAL,
+      extras: host.getAttribute("data-extras") !== "off",
+      mallMix: host.getAttribute("data-order") === "mall-mix",
+      pr: host.getAttribute("data-pr") === "1"
+    };
+  }
+  // 初期表示する行のインデックス集合を返す。行自体は常に新しい順に描画し、
+  // 集合外を hidden にするので、初期表示・展開後とも年代順で重複は出ない。
+  function initialIndexes(shown, cfg) {
+    var limit = Math.min(cfg.initial, shown.length);
+    var picked = {};
+    var count = 0;
+    if (cfg.mallMix && shown.length > cfg.initial) {
+      // Amazon投稿が続いても楽天・Yahoo!が初期表示から押し出されないよう確保する
+      var quota = { rakuten: 2, yahoo: 3 };
+      shown.forEach(function (item, idx) {
+        var mall = mallOf(item);
+        if (count < limit && quota[mall] > 0) {
+          quota[mall]--;
+          picked[idx] = true;
+          count++;
+        }
+      });
+    }
+    for (var idx = 0; idx < shown.length && count < limit; idx++) {
+      if (!picked[idx]) {
+        picked[idx] = true;
+        count++;
+      }
+    }
+    return { picked: picked, count: count };
   }
   function searchQuery(text) {
     // 商品名らしき部分（「現在」以降を落として先頭60字）で検索への入口を付ける
@@ -173,11 +213,24 @@
     };
   }
 
+  function removeTargets() {
+    // 取得失敗・表示対象なしのときは空枠を残さずマウント要素ごと除去する
+    targets.forEach(function (host) {
+      if (host.parentNode) host.parentNode.removeChild(host);
+    });
+  }
+
   fetch(JSON_URL)
-    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
     .then(function (data) {
       var items = (data.items || []).slice();
-      if (!items.length) return;
+      if (!items.length) {
+        removeTargets();
+        return;
+      }
       var latest = items[0].date;
       var lp = latest.split("-").map(Number);
       var cutoff = new Date(lp[0], lp[1] - 1, lp[2] - (WINDOW_DAYS - 1));
@@ -186,58 +239,83 @@
         String(cutoff.getMonth() + 1).padStart(2, "0") + "-" +
         String(cutoff.getDate()).padStart(2, "0");
       var shown = items.filter(function (i) { return i.date >= cutoffIso; });
+      if (!shown.length) {
+        removeTargets();
+        return;
+      }
       var oldest = shown[shown.length - 1].date;
 
       targets.forEach(function (host) {
+        var cfg = configOf(host);
+        var initial = initialIndexes(shown, cfg);
         // Shadow DOM内に描画し、AdSense自動広告が一覧の途中に割り込まないようにする
         // 見出しはSEOのためShadow DOMの外（通常DOM）に置く
+        var prBadge = cfg.pr
+          ? '<span class="mh-pr" style="display:inline-block;border:1px solid #666;' +
+            'border-radius:4px;color:#555;font-size:11px;font-weight:bold;' +
+            'line-height:1.4;padding:1px 6px;vertical-align:middle">PR</span> '
+          : "";
         host.innerHTML =
-          '<h2 class="mh-h2">直近の偵察内容（' + fmtDate(oldest) + "〜" + fmtDate(latest) + "）</h2>" +
+          '<h2 class="mh-h2">' + prBadge + "直近の偵察内容（" + fmtDate(oldest) + "〜" + fmtDate(latest) + "）</h2>" +
           '<div class="miturin-recent-body"></div>';
         var bodyEl = host.querySelector(".miturin-recent-body");
         var el = bodyEl.shadowRoot || bodyEl.attachShadow({ mode: "open" });
         var rows = shown
           .map(function (i, idx) {
             var mall = mallOf(i);
-            // 画像・現在価格はAmazon（ASIN）分のみ表示時に取得する
-            var img = mall === "amazon" && i.asin
-              ? '<span class="mh-thumb"><img data-asin="' + esc(i.asin) +
-                '" alt="" width="72" height="72" loading="lazy"></span>'
-              : '<span class="mh-thumb mh-noimg">画像なし</span>';
+            // 画像・現在価格はAmazon（ASIN）分のみ表示時に取得する。
+            // extras=off ではサムネイル列自体を描かない（取得もしない）。
+            var img = !cfg.extras
+              ? ""
+              : mall === "amazon" && i.asin
+                ? '<span class="mh-thumb"><img data-asin="' + esc(i.asin) +
+                  '" alt="" width="72" height="72" loading="lazy"></span>'
+                : '<span class="mh-thumb mh-noimg">画像なし</span>';
             var b = buttonFor(i);
             var btn =
               '<a class="mh-btn" href="' + esc(b.href) +
               '" target="_blank" rel="nofollow noopener sponsored">' +
               esc(b.label) + "</a>";
             return (
-              '<li class="mh-item"' + (idx >= INITIAL ? " hidden" : "") + ">" +
+              '<li class="mh-item"' + (initial.picked[idx] ? "" : " hidden") + ">" +
               img +
               '<span class="mh-main"><span class="mh-badges">' +
               '<span class="mh-date">' + fmtShort(i.date) + "偵察分</span>" +
               '<span class="mh-mall mh-mall-' + mall + '">' +
               esc(MALLS[mall].label) + "</span></span>" +
               '<span class="mh-text">' + esc(i.text) + "</span>" +
-              '<span class="mh-price"></span></span>' +
+              (cfg.extras ? '<span class="mh-price"></span>' : "") +
+              "</span>" +
               btn +
               "</li>"
             );
           })
           .join("");
         var more =
-          shown.length > INITIAL
+          shown.length > initial.count
             ? '<button class="mh-more" type="button">続きを見る（残り' +
-              (shown.length - INITIAL) + "件）</button>"
+              (shown.length - initial.count) + "件）</button>"
             : "";
+        var note = cfg.pr
+          ? "Amazon・楽天市場・Yahoo!ショッピングで見つけた" +
+            "お買い得アイテムを、SNSの偵察ポスト（#密林偵察 #楽天偵察 #Yahoo偵察）から" +
+            "直近分だけ一覧にしています。価格・在庫は変動します。" +
+            "リンク先でご確認ください。"
+          : "Amazon・楽天市場・Yahoo!ショッピングで見つけた" +
+            "お買い得アイテムを、SNSの偵察ポスト（#密林偵察 #楽天偵察 #Yahoo偵察）から" +
+            "直近分だけ一覧にしています。" +
+            "価格は頻繁に変動するため、ご覧いただいた時点で既に値上がりしている場合もありますが、ご容赦ください。" +
+            "価格・在庫はリンク先でご確認ください。";
+        // サムネイル列が無いときはモバイル時のボタン左余白（列幅分）を打ち消す
+        var css = cfg.extras
+          ? CSS
+          : CSS + "@media(max-width:560px){.mh-btn{margin-left:0}}";
         el.innerHTML =
-          "<style>" + CSS + "</style>" +
+          "<style>" + css + "</style>" +
           '<section class="mh-recent">' +
-          '<p class="mh-note">Amazon・楽天市場・Yahoo!ショッピングで見つけた' +
-          "お買い得アイテムを、SNSの偵察ポスト（#密林偵察 #楽天偵察 #Yahoo偵察）から" +
-          "直近分だけ一覧にしています。" +
-          "価格は頻繁に変動するため、ご覧いただいた時点で既に値上がりしている場合もありますが、ご容赦ください。" +
-          "価格・在庫はリンク先でご確認ください。</p>" +
+          '<p class="mh-note">' + note + "</p>" +
           '<ul class="mh-list">' + rows + "</ul>" + more + "</section>";
-        observe(el);
+        if (cfg.extras) observe(el);
         var btn = el.querySelector(".mh-more");
         if (btn) {
           btn.addEventListener("click", function () {
@@ -252,5 +330,6 @@
     })
     .catch(function (err) {
       console.error("miturin-recent JSON load error:", err);
+      removeTargets();
     });
 })();
