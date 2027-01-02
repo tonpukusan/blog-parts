@@ -1,11 +1,34 @@
 // ===============================
-//  コンテキストメニュー・コピー抑止
+//  画像保存抑止（テキスト選択・コピーは許可）
 // ===============================
-document.addEventListener("contextmenu", e => e.preventDefault());
-document.addEventListener("copy", e => {
-    e.preventDefault();
-    alert("テキストのコピーは禁止されています。");
-});
+// テキストの選択・コピーと、テキスト／リンクの右クリックは通常通り使える。
+// 画像（img要素）の右クリック・ドラッグ・スマホ長押し保存だけを抑止する。
+(function () {
+    if (!document.getElementById("ton3-img-save-guard-style")) {
+        const style = document.createElement("style");
+        style.id = "ton3-img-save-guard-style";
+        style.textContent = [
+            "img {",
+            "  -webkit-touch-callout: none;",
+            "  -webkit-user-select: none;",
+            "  user-select: none;",
+            "  -webkit-user-drag: none;",
+            "}",
+            "a:has(> img:only-child) { -webkit-touch-callout: none; }"
+        ].join("\n");
+        (document.head || document.documentElement).appendChild(style);
+    }
+
+    const isImageEvent = e =>
+        !!(e.target && e.target.closest && e.target.closest("img"));
+
+    document.addEventListener("contextmenu", e => {
+        if (isImageEvent(e)) e.preventDefault();
+    });
+    document.addEventListener("dragstart", e => {
+        if (isImageEvent(e)) e.preventDefault();
+    });
+})();
 
 // ===============================
 //  ナビゲーションメニュー開閉
