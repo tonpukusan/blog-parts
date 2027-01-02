@@ -19,15 +19,15 @@
   'use strict';
 
   var PROGRAMS = [
-    { key: 'hedgehog-studio', label: 'HEDGEHOG STUDIO', html: '<a href="https://px.a8.net/svt/ejp?a8mat=3BFNHM+9R9ROY+49AW+60WN5" rel="nofollow">
-<img border="0" width="468" height="60" alt="" src="https://www22.a8.net/svt/bgt?aid=200604586590&wid=001&eno=01&mid=s00000019868001012000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=3BFNHM+9R9ROY+49AW+60WN5" alt=""></img>' },
-    { key: 'wave', label: 'ウェイブ 釣具買取', html: '<a href="https://px.a8.net/svt/ejp?a8mat=359403+BZ1UR6+3HPA+60H7L" rel="nofollow">
+    { key: 'hedgehog-studio', label: 'HEDGEHOG STUDIO', html: `<a href="https://px.a8.net/svt/ejp?a8mat=359403+BZ1UR6+3HPA+60H7L" rel="nofollow">
 <img border="0" width="234" height="60" alt="" src="https://www21.a8.net/svt/bgt?aid=190221699724&wid=001&eno=01&mid=s00000016291001010000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=359403+BZ1UR6+3HPA+60H7L" alt=""></img>' },
-    { key: 'naturum', label: 'ナチュラム', html: '<a href="https://px.a8.net/svt/ejp?a8mat=2TMRE7+4BE5O2+374G+6O1Z5" rel="nofollow">
+<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=359403+BZ1UR6+3HPA+60H7L" alt=""></img>` },
+    { key: 'wave', label: 'ウェイブ 釣具買取', html: `<a href="https://px.a8.net/svt/ejp?a8mat=3BFNHM+9R9ROY+49AW+60WN5" rel="nofollow">
+<img border="0" width="468" height="60" alt="" src="https://www22.a8.net/svt/bgt?aid=200604586590&wid=001&eno=01&mid=s00000019868001012000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=3BFNHM+9R9ROY+49AW+60WN5" alt=""></img>` },
+    { key: 'naturum', label: 'ナチュラム', html: `<a href="https://px.a8.net/svt/ejp?a8mat=2TMRE7+4BE5O2+374G+6O1Z5" rel="nofollow">
 <img border="0" width="468" height="60" alt="" src="https://www20.a8.net/svt/bgt?aid=170703151261&wid=001&eno=01&mid=s00000014920001120000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=2TMRE7+4BE5O2+374G+6O1Z5" alt=""></img>' }
+<img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=2TMRE7+4BE5O2+374G+6O1Z5" alt=""></img>` }
   ];
 
   var MIN_PARAGRAPHS = 10; // これ未満の記事には入れない
